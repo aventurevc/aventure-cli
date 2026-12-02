@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-02T16:55:37.324Z",
-  "totalOperations": 138,
+  "generatedAt": "2026-12-02T18:58:24.813Z",
+  "totalOperations": 139,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -34,6 +34,25 @@
       "cliPath": [
         "agent",
         "suggestions"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "none",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listPublicBlockedEmailDomains",
+      "method": "GET",
+      "path": "/v1/auth/blocked-email-domains",
+      "resource": "auth",
+      "intent": "read",
+      "cliCommand": "auth blocked-email-domains list",
+      "cliPath": [
+        "auth",
+        "blocked-email-domains",
+        "list"
       ],
       "mcpTool": "aventure_read",
       "bodySchemaName": null,

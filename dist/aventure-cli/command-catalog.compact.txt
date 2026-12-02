@@ -24,6 +24,7 @@ aventure web search · Search the Live Web · --search
 aventure addresses links list · List Address Links · --address-id
 aventure auth api-key get · Get Current API Key · -
 aventure auth api-key revoke · Revoke Current API Key · -
+aventure auth blocked-email-domains list · List Blocked Email Domains · -
 aventure auth providers get · Get the Sign-In Options · -
 aventure billing additional-usage update · Update Pay as You Go Usage Settings · -
 aventure billing ai-credits get · Read the Current AI Credit Allowance · -
