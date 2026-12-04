@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-04T09:27:06.420Z",
-  "totalOperations": 141,
+  "generatedAt": "2026-12-04T22:43:35.106Z",
+  "totalOperations": 142,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -2588,6 +2588,25 @@
       "bodySchemaName": null,
       "bodySchemaImport": null,
       "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listSuggestions",
+      "method": "GET",
+      "path": "/v1/search/suggestions",
+      "resource": "search",
+      "intent": "read",
+      "cliCommand": "search suggestions list",
+      "cliPath": [
+        "search",
+        "suggestions",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "none",
       "scope": "read",
       "destructive": false
     },

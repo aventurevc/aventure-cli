@@ -127,6 +127,7 @@ aventure search natural people · Find People With Natural Language · --query
 aventure search shared create · Share a Search Answer · -
 aventure search shared get · Read a Shared Search Answer · --record-id
 aventure search shared list · List Shared Search Answers · -
+aventure search suggestions list · List Suggested Search Queries · -
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
