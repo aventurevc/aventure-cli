@@ -1,0 +1,1 @@
+var e=Symbol.for(`aventure.cli.normalizedProcessArgv`),t=2;function n(n=process.argv){return Reflect.get(n,e)!==!0&&(n[t]===`--`&&n.splice(t,1),Object.defineProperty(n,e,{value:!0})),n.slice(t)}export{n as t};
