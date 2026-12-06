@@ -1,4 +1,4 @@
-aventure lookup · Identify a Company, Product, Service, or Person by Name, URL, or ID · -
+aventure lookup · Identify a Company, Product, Service, or Person by Name, URL, or ID (May Add a Missing Record) · -
 aventure metrics · Get Platform Totals for Companies, Funding, and People · -
 aventure search · Search Companies, People, and News Together · --query
 aventure agent suggestions · List Suggested Agent Questions · -
@@ -31,6 +31,7 @@ aventure billing ai-credits get · Read the Current AI Credit Allowance · -
 aventure billing checkout-sessions create · Create or Reuse a Checkout Session · --plan
 aventure billing credit-purchases create · Buy Prepaid Usage Credit · --idempotency-key
 aventure billing credit-purchases get · Read a Prepaid Credit Purchase Confirmation · --purchase-id
+aventure billing credit-purchases settle · Settle a Paid Prepaid Credit Purchase · --purchase-id
 aventure billing plan-change-previews create · Preview a Subscription Plan Change · --plan
 aventure billing plan-changes create · Change the Subscription Plan · --plan
 aventure billing plans list · List Subscription Tiers and Plans · -
