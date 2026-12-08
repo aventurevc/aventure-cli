@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-07T21:47:02.733Z",
-  "totalOperations": 142,
+  "generatedAt": "2026-12-08T00:39:09.627Z",
+  "totalOperations": 143,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -167,6 +167,26 @@
       "cliPath": [
         "billing",
         "credit-purchases",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getBillingCreditPurchaseByKey",
+      "method": "GET",
+      "path": "/v1/billing/credit-purchases/by-key",
+      "resource": "billing",
+      "intent": "read",
+      "cliCommand": "billing credit-purchases by-key get",
+      "cliPath": [
+        "billing",
+        "credit-purchases",
+        "by-key",
         "get"
       ],
       "mcpTool": "aventure_read",
