@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-08T13:25:25.130Z",
-  "totalOperations": 143,
+  "generatedAt": "2026-12-08T16:06:15.886Z",
+  "totalOperations": 180,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -1646,6 +1646,98 @@
       "destructive": false
     },
     {
+      "operationId": "listIncomingUpdates",
+      "method": "GET",
+      "path": "/v1/incoming-updates",
+      "resource": "incoming-updates",
+      "intent": "read",
+      "cliCommand": "incoming-updates list",
+      "cliPath": [
+        "incoming-updates",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getIncomingUpdate",
+      "method": "GET",
+      "path": "/v1/incoming-updates/{recipientId}",
+      "resource": "incoming-updates",
+      "intent": "read",
+      "cliCommand": "incoming-updates get",
+      "cliPath": [
+        "incoming-updates",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "inviteIncomingUpdateCollaborator",
+      "method": "POST",
+      "path": "/v1/incoming-updates/{recipientId}/collaborators",
+      "resource": "incoming-updates",
+      "intent": "write",
+      "cliCommand": "incoming-updates collaborators invite",
+      "cliPath": [
+        "incoming-updates",
+        "collaborators",
+        "invite"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "IncomingUpdateCollaboratorSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/incoming/update-collaborator",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "saveIncomingUpdateDraft",
+      "method": "PATCH",
+      "path": "/v1/incoming-updates/{recipientId}/draft",
+      "resource": "incoming-updates",
+      "intent": "write",
+      "cliCommand": "incoming-updates draft save",
+      "cliPath": [
+        "incoming-updates",
+        "draft",
+        "save"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "IncomingUpdateDraftMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/incoming/update-draft-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "submitIncomingUpdate",
+      "method": "POST",
+      "path": "/v1/incoming-updates/{recipientId}/submit",
+      "resource": "incoming-updates",
+      "intent": "write",
+      "cliCommand": "incoming-updates submit",
+      "cliPath": [
+        "incoming-updates",
+        "submit"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "IncomingUpdateSubmitSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/incoming/update-submit",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "lookupRecord",
       "method": "POST",
       "path": "/v1/lookup",
@@ -2281,6 +2373,319 @@
       "destructive": false
     },
     {
+      "operationId": "deletePortfolioCompany",
+      "method": "DELETE",
+      "path": "/v1/portfolio-companies/{portfolioCompanyId}",
+      "resource": "portfolio-companies",
+      "intent": "delete",
+      "cliCommand": "portfolio-companies delete",
+      "cliPath": [
+        "portfolio-companies",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getPortfolioCompany",
+      "method": "GET",
+      "path": "/v1/portfolio-companies/{portfolioCompanyId}",
+      "resource": "portfolio-companies",
+      "intent": "read",
+      "cliCommand": "portfolio-companies get",
+      "cliPath": [
+        "portfolio-companies",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updatePortfolioCompany",
+      "method": "PATCH",
+      "path": "/v1/portfolio-companies/{portfolioCompanyId}",
+      "resource": "portfolio-companies",
+      "intent": "write",
+      "cliCommand": "portfolio-companies update",
+      "cliPath": [
+        "portfolio-companies",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioCompanyMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/company-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "addPortfolioContact",
+      "method": "POST",
+      "path": "/v1/portfolio-companies/{portfolioCompanyId}/contacts",
+      "resource": "portfolio-companies",
+      "intent": "write",
+      "cliCommand": "portfolio-companies contacts add",
+      "cliPath": [
+        "portfolio-companies",
+        "contacts",
+        "add"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioContactCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/contact-create",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deletePortfolioContact",
+      "method": "DELETE",
+      "path": "/v1/portfolio-companies/{portfolioCompanyId}/contacts/{contactId}",
+      "resource": "portfolio-companies",
+      "intent": "delete",
+      "cliCommand": "portfolio-companies contacts delete",
+      "cliPath": [
+        "portfolio-companies",
+        "contacts",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updatePortfolioContact",
+      "method": "PATCH",
+      "path": "/v1/portfolio-companies/{portfolioCompanyId}/contacts/{contactId}",
+      "resource": "portfolio-companies",
+      "intent": "write",
+      "cliCommand": "portfolio-companies contacts update",
+      "cliPath": [
+        "portfolio-companies",
+        "contacts",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioContactMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/contact-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "getPortfolioUpdateRecipient",
+      "method": "GET",
+      "path": "/v1/portfolio-update-recipients/{recipientId}",
+      "resource": "portfolio-update-recipients",
+      "intent": "read",
+      "cliCommand": "portfolio-update-recipients get",
+      "cliPath": [
+        "portfolio-update-recipients",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "reviewPortfolioUpdateRecipient",
+      "method": "POST",
+      "path": "/v1/portfolio-update-recipients/{recipientId}/review",
+      "resource": "portfolio-update-recipients",
+      "intent": "write",
+      "cliCommand": "portfolio-update-recipients review",
+      "cliPath": [
+        "portfolio-update-recipients",
+        "review"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioUpdateReviewSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/update-review",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "closePortfolioUpdate",
+      "method": "DELETE",
+      "path": "/v1/portfolio-updates/{updateId}",
+      "resource": "portfolio-updates",
+      "intent": "delete",
+      "cliCommand": "portfolio-updates close",
+      "cliPath": [
+        "portfolio-updates",
+        "close"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getPortfolioUpdate",
+      "method": "GET",
+      "path": "/v1/portfolio-updates/{updateId}",
+      "resource": "portfolio-updates",
+      "intent": "read",
+      "cliCommand": "portfolio-updates get",
+      "cliPath": [
+        "portfolio-updates",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updatePortfolioUpdate",
+      "method": "PATCH",
+      "path": "/v1/portfolio-updates/{updateId}",
+      "resource": "portfolio-updates",
+      "intent": "write",
+      "cliCommand": "portfolio-updates update",
+      "cliPath": [
+        "portfolio-updates",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioUpdateMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/update-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listPortfolioUpdateEmails",
+      "method": "GET",
+      "path": "/v1/portfolio-updates/{updateId}/emails",
+      "resource": "portfolio-updates",
+      "intent": "read",
+      "cliCommand": "portfolio-updates emails list",
+      "cliPath": [
+        "portfolio-updates",
+        "emails",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getPortfolioUpdateSendPreview",
+      "method": "GET",
+      "path": "/v1/portfolio-updates/{updateId}/preview",
+      "resource": "portfolio-updates",
+      "intent": "read",
+      "cliCommand": "portfolio-updates preview get",
+      "cliPath": [
+        "portfolio-updates",
+        "preview",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listPortfolioUpdateRecipients",
+      "method": "GET",
+      "path": "/v1/portfolio-updates/{updateId}/recipients",
+      "resource": "portfolio-updates",
+      "intent": "read",
+      "cliCommand": "portfolio-updates recipients list",
+      "cliPath": [
+        "portfolio-updates",
+        "recipients",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "addPortfolioUpdateRecipients",
+      "method": "POST",
+      "path": "/v1/portfolio-updates/{updateId}/recipients",
+      "resource": "portfolio-updates",
+      "intent": "write",
+      "cliCommand": "portfolio-updates recipients add",
+      "cliPath": [
+        "portfolio-updates",
+        "recipients",
+        "add"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioUpdateRecipientAdditionSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/update-recipient-addition",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "remindPortfolioUpdate",
+      "method": "POST",
+      "path": "/v1/portfolio-updates/{updateId}/remind",
+      "resource": "portfolio-updates",
+      "intent": "write",
+      "cliCommand": "portfolio-updates remind",
+      "cliPath": [
+        "portfolio-updates",
+        "remind"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioUpdateRemindSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/update-remind",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "sendPortfolioUpdate",
+      "method": "POST",
+      "path": "/v1/portfolio-updates/{updateId}/send",
+      "resource": "portfolio-updates",
+      "intent": "write",
+      "cliCommand": "portfolio-updates send",
+      "cliPath": [
+        "portfolio-updates",
+        "send"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listResearchRuns",
       "method": "GET",
       "path": "/v1/research/runs",
@@ -2628,6 +3033,287 @@
       "bodySchemaImport": null,
       "auth": "none",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteVaultTable",
+      "method": "DELETE",
+      "path": "/v1/tables/{tableId}",
+      "resource": "tables",
+      "intent": "delete",
+      "cliCommand": "tables delete",
+      "cliPath": [
+        "tables",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getVaultTable",
+      "method": "GET",
+      "path": "/v1/tables/{tableId}",
+      "resource": "tables",
+      "intent": "read",
+      "cliCommand": "tables get",
+      "cliPath": [
+        "tables",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateVaultTable",
+      "method": "PATCH",
+      "path": "/v1/tables/{tableId}",
+      "resource": "tables",
+      "intent": "write",
+      "cliCommand": "tables update",
+      "cliPath": [
+        "tables",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultTableMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/table-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listVaultTableEntries",
+      "method": "GET",
+      "path": "/v1/tables/{tableId}/entries",
+      "resource": "tables",
+      "intent": "read",
+      "cliCommand": "tables entries list",
+      "cliPath": [
+        "tables",
+        "entries",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "upsertVaultTableEntry",
+      "method": "PUT",
+      "path": "/v1/tables/{tableId}/entries",
+      "resource": "tables",
+      "intent": "write",
+      "cliCommand": "tables entries upsert",
+      "cliPath": [
+        "tables",
+        "entries",
+        "upsert"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultTableEntryMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/table-entry-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteVaultTableEntry",
+      "method": "DELETE",
+      "path": "/v1/tables/{tableId}/entries/{entryId}",
+      "resource": "tables",
+      "intent": "delete",
+      "cliCommand": "tables entries delete",
+      "cliPath": [
+        "tables",
+        "entries",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "listTeams",
+      "method": "GET",
+      "path": "/v1/teams",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams list",
+      "cliPath": [
+        "teams",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getTeam",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams get",
+      "cliPath": [
+        "teams",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listPortfolioCompanies",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/portfolio",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams portfolio list",
+      "cliPath": [
+        "teams",
+        "portfolio",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createPortfolioCompany",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/portfolio",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams portfolio create",
+      "cliPath": [
+        "teams",
+        "portfolio",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioCompanyCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/company-create",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listPortfolioUpdates",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/portfolio-updates",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams portfolio-updates list",
+      "cliPath": [
+        "teams",
+        "portfolio-updates",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createPortfolioUpdate",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/portfolio-updates",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams portfolio-updates create",
+      "cliPath": [
+        "teams",
+        "portfolio-updates",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioUpdateCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/update-create",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "importPortfolioCompanies",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/portfolio/batch",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams portfolio batch import",
+      "cliPath": [
+        "teams",
+        "portfolio",
+        "batch",
+        "import"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PortfolioCompanyBatchImportSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/portfolio/company-batch-import",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listVaultTables",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/tables",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams tables list",
+      "cliPath": [
+        "teams",
+        "tables",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createVaultTable",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/tables",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams tables create",
+      "cliPath": [
+        "teams",
+        "tables",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultTableCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/table-create",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
