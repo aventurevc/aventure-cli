@@ -10,9 +10,9 @@ aventure entities lookup-batch · Look Up Companies in Bulk by ID, Slug, or URL 
 aventure entities lookup-matches · Look Up Which Company Each Identifier Matches · -
 aventure entities search · Search Companies, Products, and Services · -
 aventure help ask · Answer a Natural-Language Platform Help Question · --question
-aventure incoming-updates get · Read an Incoming Update Request · --recipient-id
-aventure incoming-updates list · List Incoming Update Requests · -
-aventure incoming-updates submit · Submit an Incoming Update Request · --recipient-id --existing-document-id
+aventure incoming-requests get · Get an Incoming Request · --recipient-id
+aventure incoming-requests list · List Incoming Requests · -
+aventure incoming-requests submit · Submit an Incoming Request Response · --recipient-id --existing-document-id
 aventure lookup mentions · Look Up a Profile, Post, Page, or File and Identify Every Company and Person It Names · -
 aventure news get · Get One News Article · --news-id
 aventure news list · List News Articles, Including a Company's or Person's News · -
@@ -20,16 +20,16 @@ aventure news lookup · Look Up One News Article · -
 aventure people get · Get One Person by ID · --person-id
 aventure people lookup-batch · Look Up People in Bulk by ID or Slug · -
 aventure people search · Search People · -
-aventure portfolio-companies delete · Delete a Portfolio Company · --portfolio-company-id
-aventure portfolio-companies get · Read a Portfolio Company · --portfolio-company-id
-aventure portfolio-companies update · Update a Portfolio Company · --portfolio-company-id
-aventure portfolio-update-recipients get · Read a Company's Submission · --recipient-id
-aventure portfolio-update-recipients review · Approve or Return a Submission · --recipient-id --decision
-aventure portfolio-updates close · Close a Portfolio Update · --update-id
-aventure portfolio-updates get · Read a Portfolio Update · --update-id
-aventure portfolio-updates remind · Send Reminders for a Portfolio Update · --update-id --idempotency-key --recipient-id
-aventure portfolio-updates send · Send a Portfolio Update · --update-id --idempotency-key
-aventure portfolio-updates update · Edit a Portfolio Update · --update-id
+aventure relationships delete · Archive a Team Relationship · --relationship-id
+aventure relationships get · Get a Team Relationship · --relationship-id
+aventure relationships update · Update a Team Relationship · --relationship-id
+aventure request-recipients get · Get a Team Request Recipient Detail · --recipient-id
+aventure request-recipients review · Review a Team Request Recipient Submission · --recipient-id --decision
+aventure requests close · Close or Revoke a Team Request · --request-id
+aventure requests get · Get a Team Request · --request-id
+aventure requests remind · Remind Incomplete Team Request Recipients · --request-id --idempotency-key --recipient-id
+aventure requests send · Send a Team Request Campaign · --request-id --idempotency-key
+aventure requests update · Update a Team Request · --request-id
 aventure search link · Search From a Page URL · --url
 aventure tables delete · Delete a Data Table · --table-id
 aventure tables export · Export a Data Table · --table-id
@@ -111,9 +111,9 @@ aventure entities unique-ids list · List a Company's Identifiers · --entity-id
 aventure entities urls get · Get One Company URL · --entity-id --url-id
 aventure entities urls list · List a Company's URLs · --entity-id
 aventure entities valuations list · List a Company's Valuation Over Time · --entity-id
-aventure incoming-updates collaborators invite · Invite a Colleague to an Incoming Update Request · --recipient-id --email --name
-aventure incoming-updates draft save · Save a Draft for an Incoming Update Request · --recipient-id
-aventure incoming-updates template download · Download a Template for an Incoming Update Request · --recipient-id
+aventure incoming-requests collaborators invite · Invite a Collaborator to an Incoming Request · --recipient-id --email --name
+aventure incoming-requests draft save · Save Draft Values for an Incoming Request · --recipient-id
+aventure incoming-requests template download · Download a Template for an Incoming Request · --recipient-id
 aventure lookup jobs get · Get a Lookup Job's State and the Records Its Article Names · --job-id
 aventure news feedback create · Submit News Feedback · -
 aventure news related-entities list · List the Entities a News Article Is About · --news-id
@@ -142,13 +142,18 @@ aventure people unique-ids get · Get One Person Identifier · --person-id --uni
 aventure people unique-ids list · List a Person's Identifiers · --person-id
 aventure people urls get · Get One Person URL · --person-id --url-id
 aventure people urls list · List Person URLs · --person-id
-aventure portfolio-companies contacts add · Add a Portfolio Contact · --portfolio-company-id --email --is-primary --name
-aventure portfolio-companies contacts delete · Delete a Portfolio Contact · --portfolio-company-id --contact-id
-aventure portfolio-companies contacts update · Update a Portfolio Contact · --portfolio-company-id --contact-id
-aventure portfolio-updates emails list · List Emails Sent for a Portfolio Update · --update-id
-aventure portfolio-updates preview get · Preview a Portfolio Update Before Sending · --update-id
-aventure portfolio-updates recipients add · Add Companies to a Portfolio Update · --update-id --portfolio-company-id
-aventure portfolio-updates recipients list · List Companies in a Portfolio Update · --update-id
+aventure relationships people add · Add a Relationship Person · --relationship-id --email --is-primary --name
+aventure relationships people delete · Remove a Relationship Person · --relationship-id --person-id
+aventure relationships people update · Update a Relationship Person · --relationship-id --person-id
+aventure requests emails list · List Outbound Emails for a Team Request · --request-id
+aventure requests preview get · Preview a Team Request Before Sending · --request-id
+aventure requests recipients add · Add Recipients to a Team Request · --request-id --relationship-id
+aventure requests recipients list · List Recipients in a Team Request · --request-id
+aventure requests slots add · Add a Request Slot · --request-id
+aventure requests slots delete · Delete a Request Slot · --request-id --slot-id
+aventure requests slots update · Update a Request Slot · --request-id --slot-id
+aventure requests submissions list · List Open-Link Submissions · --request-id
+aventure requests submissions review · Review an Open-Link Submission · --request-id --submission-id
 aventure research runs create · Research a Company or Person by URL · -
 aventure research runs get · Get One Research Run · --run-id
 aventure research runs list · List Your Research Runs · -
@@ -162,10 +167,11 @@ aventure tables entries delete · Delete a Data Table Entry · --table-id --entr
 aventure tables entries list · List Data Table Entries · --table-id
 aventure tables entries upsert · Create or Update a Data Table Entry · --table-id --period-key --portfolio-company-id --source-type
 aventure tables template download · Download a Data Table Template · --table-id
-aventure teams portfolio create · Add a Portfolio Company · --team-id --name --status
-aventure teams portfolio list · List Portfolio Companies · --team-id
-aventure teams portfolio-updates create · Create a Portfolio Update · --team-id --include-all-active --portfolio-company-id --title
-aventure teams portfolio-updates list · List Portfolio Updates · --team-id
+aventure teams relationships bulk-import · Bulk Import Team Relationships · --team-id --default-target-type --dry-run --update-existing
+aventure teams relationships create · Add a Team Relationship · --team-id --name --status --target-type
+aventure teams relationships list · List Team Relationships · --team-id
+aventure teams requests create · Create a Team Request · --team-id --allowed-extension --include-all-active --mode --relationship-id --requires-email-otp --title
+aventure teams requests list · List Team Requests · --team-id
 aventure teams tables create · Create a Data Table · --team-id --name
 aventure teams tables list · List Data Tables for a Team · --team-id
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
@@ -194,7 +200,6 @@ aventure research runs presets list · List Research Presets · -
 aventure research runs turns create · Continue a Research Session · --run-id
 aventure search link jobs get · Get a Link Search Job · --job-id
 aventure search shared slug get · Read a Shared Search by Slug · --record-slug
-aventure teams portfolio batch import · Import Portfolio Companies · --team-id --dry-run --update-existing
 aventure web searches jobs get · Get an Async Web Search Job · --job-id
 aventure research runs draft sections put · Edit a Research Draft Section · --run-id --section-key --expected-version --key --origin --title
 aventure research runs draft sources get · Get a Research Draft's Sources · --run-id
