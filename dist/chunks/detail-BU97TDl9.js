@@ -1,0 +1,1 @@
+export{t as EntityDetailSchema}from"./detail-B_hQtz7f.js";
