@@ -1,0 +1,1 @@
+import{Yn as e,l as t,sr as n}from"./v4-CHVguhE2.js";var r=e({artifact:n().nullish(),group:n().nullish(),name:n().nullish(),revision:n().nullish(),time:t({offset:!0}).nullish(),version:n().nullish()}),i=e({build:r});export{i as SystemBuildSchema};

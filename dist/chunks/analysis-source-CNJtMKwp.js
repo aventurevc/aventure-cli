@@ -1,0 +1,1 @@
+import{Sr as e,Yn as t}from"./v4-CHVguhE2.js";import{t as n}from"./research-public-source-BdEGitk0.js";var r=t({publicSource:n.nullish(),sourceDocumentId:e()});export{r as t};
