@@ -1,0 +1,1 @@
+import{Bt as e,Cn as t,Yn as n,qt as r,sr as i,yr as a}from"./v4-CHVguhE2.js";var o=n({citation:t().min(1),excerpt:i().min(1).max(200)}),s=n({cell:r(o),label:i().min(1).max(48)}),c=e([`COMPARISON`,`TIMELINE`,`FLOW`,`METRIC`]),l=Object.assign(a([c,i()]),{enum:c.enum}),u=n({column:r(i()).optional(),entry:r(s),title:i().min(1).max(100),type:l});export{u as t};
