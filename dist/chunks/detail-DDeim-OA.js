@@ -1,0 +1,1 @@
+export{i as PersonDetailSchema}from"./detail-JkI97mtk.js";

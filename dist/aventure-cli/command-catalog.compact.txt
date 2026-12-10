@@ -41,6 +41,13 @@ aventure unique-ids lookup · Find Who an Identifier Belongs To · --id-type --i
 aventure url-types list · List URL Types · -
 aventure web search · Search the Live Web · --search
 aventure addresses links list · List Address Links · --address-id
+aventure app followed-activity list · List Followed Company Activity · --type
+aventure app news-alerts list · List News Alerts · -
+aventure app notifications list · List Notifications · -
+aventure app saved-lists get · Get Saved List · --saved-list-id
+aventure app saved-lists list · List Saved Lists · -
+aventure app saved-views get · Get Saved View · --saved-view-id
+aventure app saved-views list · List Saved Views · -
 aventure auth api-key get · Get Current API Key · -
 aventure auth api-key revoke · Revoke Current API Key · -
 aventure auth blocked-email-domains list · List Blocked Email Domains · -
@@ -167,6 +174,13 @@ aventure tables entries delete · Delete a Data Table Entry · --table-id --entr
 aventure tables entries list · List Data Table Entries · --table-id
 aventure tables entries upsert · Create or Update a Data Table Entry · --table-id --period-key --portfolio-company-id --source-type
 aventure tables template download · Download a Data Table Template · --table-id
+aventure teams links create · Create a Share Link · --team-id
+aventure teams links get · Read a Share Link · --team-id --link-id
+aventure teams links list · List Share Links · --team-id
+aventure teams links revoke · Revoke a Share Link · --team-id --link-id
+aventure teams links rotate-token · Rotate a Share Link Token · --team-id --link-id
+aventure teams links send · Send a Share Link by Email · --team-id --link-id --email-type
+aventure teams links update · Update a Share Link · --team-id --link-id
 aventure teams relationships bulk-import · Bulk Import Team Relationships · --team-id --default-target-type --dry-run --update-existing
 aventure teams relationships create · Add a Team Relationship · --team-id --name --status --target-type
 aventure teams relationships list · List Team Relationships · --team-id
@@ -174,6 +188,7 @@ aventure teams requests create · Create a Team Request · --team-id --allowed-e
 aventure teams requests list · List Team Requests · --team-id
 aventure teams tables create · Create a Data Table · --team-id --name
 aventure teams tables list · List Data Tables for a Team · --team-id
+aventure teams views list · List Team Share Views · --team-id
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
@@ -200,6 +215,9 @@ aventure research runs presets list · List Research Presets · -
 aventure research runs turns create · Continue a Research Session · --run-id
 aventure search link jobs get · Get a Link Search Job · --job-id
 aventure search shared slug get · Read a Shared Search by Slug · --record-slug
+aventure teams links emails list · List Share Link Emails · --team-id --link-id
+aventure teams links emails preview · Preview a Share Link Email · --team-id --link-id --email-type
+aventure teams links views list · List Share Link Views · --team-id --link-id
 aventure web searches jobs get · Get an Async Web Search Job · --job-id
 aventure research runs draft sections put · Edit a Research Draft Section · --run-id --section-key --expected-version --key --origin --title
 aventure research runs draft sources get · Get a Research Draft's Sources · --run-id

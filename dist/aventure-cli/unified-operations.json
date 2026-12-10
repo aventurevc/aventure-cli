@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-10T19:14:35.396Z",
-  "totalOperations": 185,
+  "generatedAt": "2026-12-10T22:18:23.098Z",
+  "totalOperations": 201,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -39,6 +39,139 @@
       "bodySchemaName": null,
       "bodySchemaImport": null,
       "auth": "none",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listFollowedActivity",
+      "method": "GET",
+      "path": "/v1/app/followed-activity",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app followed-activity list",
+      "cliPath": [
+        "app",
+        "followed-activity",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listNewsAlerts",
+      "method": "GET",
+      "path": "/v1/app/news-alerts",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app news-alerts list",
+      "cliPath": [
+        "app",
+        "news-alerts",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listNotifications",
+      "method": "GET",
+      "path": "/v1/app/notifications",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app notifications list",
+      "cliPath": [
+        "app",
+        "notifications",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listSavedLists",
+      "method": "GET",
+      "path": "/v1/app/saved-lists",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app saved-lists list",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getSavedList",
+      "method": "GET",
+      "path": "/v1/app/saved-lists/{savedListId}",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app saved-lists get",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listSavedViews",
+      "method": "GET",
+      "path": "/v1/app/saved-views",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app saved-views list",
+      "cliPath": [
+        "app",
+        "saved-views",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getSavedView",
+      "method": "GET",
+      "path": "/v1/app/saved-views/{savedViewId}",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app saved-views get",
+      "cliPath": [
+        "app",
+        "saved-views",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
       "scope": "read",
       "destructive": false
     },
@@ -101,25 +234,6 @@
       "destructive": false
     },
     {
-      "operationId": "updateAdditionalUsage",
-      "method": "PATCH",
-      "path": "/v1/billing/additional-usage",
-      "resource": "billing",
-      "intent": "write",
-      "cliCommand": "billing additional-usage update",
-      "cliPath": [
-        "billing",
-        "additional-usage",
-        "update"
-      ],
-      "mcpTool": "aventure_write",
-      "bodySchemaName": "BillingAdditionalUsageMutationSchema",
-      "bodySchemaImport": "@aventurevc/api-schemas/billing/additional-usage-mutation",
-      "auth": "bearer",
-      "scope": "write",
-      "destructive": false
-    },
-    {
       "operationId": "getAiCredits",
       "method": "GET",
       "path": "/v1/billing/ai-credits",
@@ -136,25 +250,6 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
-      "destructive": false
-    },
-    {
-      "operationId": "createBillingCreditPurchase",
-      "method": "POST",
-      "path": "/v1/billing/credit-purchases",
-      "resource": "billing",
-      "intent": "write",
-      "cliCommand": "billing credit-purchases create",
-      "cliPath": [
-        "billing",
-        "credit-purchases",
-        "create"
-      ],
-      "mcpTool": "aventure_write",
-      "bodySchemaName": "BillingCreditPurchaseMutationSchema",
-      "bodySchemaImport": "@aventurevc/api-schemas/billing/credit-purchase-mutation",
-      "auth": "bearer",
-      "scope": "write",
       "destructive": false
     },
     {
@@ -3278,6 +3373,199 @@
       "destructive": false
     },
     {
+      "operationId": "listTeamShareLinks",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/links",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams links list",
+      "cliPath": [
+        "teams",
+        "links",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createTeamShareLink",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/links",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams links create",
+      "cliPath": [
+        "teams",
+        "links",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultLinkMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/link-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "revokeTeamShareLink",
+      "method": "DELETE",
+      "path": "/v1/teams/{teamId}/links/{linkId}",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams links revoke",
+      "cliPath": [
+        "teams",
+        "links",
+        "revoke"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getTeamShareLink",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/links/{linkId}",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams links get",
+      "cliPath": [
+        "teams",
+        "links",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateTeamShareLink",
+      "method": "PATCH",
+      "path": "/v1/teams/{teamId}/links/{linkId}",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams links update",
+      "cliPath": [
+        "teams",
+        "links",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultLinkMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/link-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamShareLinkEmails",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/links/{linkId}/emails",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams links emails list",
+      "cliPath": [
+        "teams",
+        "links",
+        "emails",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "previewTeamShareLinkEmail",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/links/{linkId}/emails/preview",
+      "resource": "teams",
+      "intent": "lookup",
+      "cliCommand": "teams links emails preview",
+      "cliPath": [
+        "teams",
+        "links",
+        "emails",
+        "preview"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": "VaultLinkEmailSendMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/link-email-send-mutation",
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "rotateTeamShareLinkToken",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/links/{linkId}/rotate-token",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams links rotate-token",
+      "cliPath": [
+        "teams",
+        "links",
+        "rotate-token"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "sendTeamShareLinkEmail",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/links/{linkId}/send",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams links send",
+      "cliPath": [
+        "teams",
+        "links",
+        "send"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultLinkEmailSendMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/link-email-send-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamShareLinkViews",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/links/{linkId}/views",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams links views list",
+      "cliPath": [
+        "teams",
+        "links",
+        "views",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
       "operationId": "listTeamRelationships",
       "method": "GET",
       "path": "/v1/teams/{teamId}/relationships",
@@ -3408,6 +3696,25 @@
       "bodySchemaImport": "@aventurevc/api-schemas/vault/table-create",
       "auth": "bearer",
       "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamShareViews",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/views",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams views list",
+      "cliPath": [
+        "teams",
+        "views",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
       "destructive": false
     },
     {
