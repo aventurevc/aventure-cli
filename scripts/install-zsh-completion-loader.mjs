@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 // Keeps the original command name: it identifies managed loaders that earlier releases already wrote.
 const MARKER_PREFIX = "# aventure-cli completion loader";
+const BOUND_ZSH_MARKER = `${MARKER_PREFIX} (zsh; managed by aVenture CLI package; bound)`;
 const BACKUP_SUFFIX = ".aventure-cli-completion.bak";
 const CLI_BIN_TARGET = "dist/aventure-cli/index.js";
 const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -77,14 +78,17 @@ const bashQuote = shellSingleQuote;
 /**
  * @param {readonly string[]} bins
  * @param {string} fallbackBin
+ * @param {string} [zshBin]
  */
-function renderZshLoader(bins, fallbackBin) {
+function renderZshLoader(bins, fallbackBin, zshBin) {
   return [
     `#compdef ${bins.join(" ")}`,
-    `${MARKER_PREFIX} (zsh; managed by aVenture CLI package)`,
+    zshBin === undefined
+      ? `${MARKER_PREFIX} (zsh; managed by aVenture CLI package)`
+      : BOUND_ZSH_MARKER,
     "emulate -L zsh",
     "",
-    `local packaged_bin=${zshQuote(PACKAGE_CLI_BIN)}`,
+    `local packaged_bin=${zshQuote(zshBin ?? PACKAGE_CLI_BIN)}`,
     `local fallback_bin=${zshQuote(fallbackBin)}`,
     'local bin="${AVENTURE_CLI_COMPLETION_BIN:-$packaged_bin}"',
     '[[ -x "$bin" ]] || bin="${commands[$fallback_bin]:-$fallback_bin}"',
@@ -128,12 +132,17 @@ function isManagedCompletion(text) {
 /**
  * @param {string} file
  * @param {string} contents
+ * @param {boolean} preserveBoundZsh
  */
-function writeLoader(file, contents) {
+function writeLoader(file, contents, preserveBoundZsh) {
   mkdirSync(dirname(file), { recursive: true });
   refuseSymlink(file);
   const existing = existsSync(file) ? readFileSync(file, "utf8") : "";
-  if (existing === contents) return false;
+  if (
+    existing === contents ||
+    (preserveBoundZsh && existing.split(/\r?\n/).includes(BOUND_ZSH_MARKER))
+  )
+    return false;
   if (existing && !isManagedCompletion(existing)) {
     refuseSymlink(`${file}${BACKUP_SUFFIX}`);
     copyFileSync(file, `${file}${BACKUP_SUFFIX}`);
@@ -176,8 +185,9 @@ function refuseSymlink(file) {
 /**
  * @param {readonly string[]} bins
  * @param {NodeJS.ProcessEnv} env
+ * @param {string} [zshBin]
  */
-function allTargets(bins, env) {
+function allTargets(bins, env, zshBin) {
   const dataHome = resolveDataHome(env);
   const configHome = resolveConfigHome(env);
   return [
@@ -186,7 +196,7 @@ function allTargets(bins, env) {
       : bins.map((bin) => ({
           shell: "zsh",
           file: join(dataHome, "zsh", "site-functions", `_${bin}`),
-          contents: renderZshLoader(bins, bin),
+          contents: renderZshLoader(bins, bin, zshBin),
         }))),
     ...(dataHome === null
       ? []
@@ -228,8 +238,9 @@ function shouldInstallFish(env) {
  * @param {readonly string[]} bins
  * @param {NodeJS.ProcessEnv} env
  * @param {string} platformName
+ * @param {string} [zshBin]
  */
-function installTargets(bins, env, platformName) {
+function installTargets(bins, env, platformName, zshBin) {
   let skippedBash = false;
   if (platformName === "darwin") {
     console.log(
@@ -237,7 +248,7 @@ function installTargets(bins, env, platformName) {
     );
     skippedBash = true;
   }
-  return allTargets(bins, env).filter((target) => {
+  return allTargets(bins, env, zshBin).filter((target) => {
     if (target.shell === "bash") return !skippedBash;
     if (target.shell === "fish") return shouldInstallFish(env);
     return true;
@@ -272,9 +283,14 @@ export function main(args = process.argv.slice(2), env = process.env, platformNa
     );
     return;
   }
+  const zshBinIndex = args.indexOf("--zsh-bin");
+  const zshBin = zshBinIndex === -1 ? undefined : args[zshBinIndex + 1];
+  if (zshBinIndex !== -1 && (zshBin === undefined || !isAbsolute(zshBin))) {
+    throw new Error("--zsh-bin requires an absolute executable path");
+  }
   const shells = new Set();
-  for (const target of installTargets(bins, env, platformName)) {
-    writeLoader(target.file, target.contents);
+  for (const target of installTargets(bins, env, platformName, zshBin)) {
+    writeLoader(target.file, target.contents, target.shell === "zsh" && zshBin === undefined);
     shells.add(target.shell);
   }
   console.log(
