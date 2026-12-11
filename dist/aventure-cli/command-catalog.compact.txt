@@ -2,6 +2,11 @@ aventure lookup · Identify a Company, Product, Service, or Person by Name, URL,
 aventure metrics · Get Platform Totals for Companies, Funding, and People · -
 aventure search · Search Companies, People, and News Together · --query
 aventure agent suggestions · List Suggested Agent Questions · -
+aventure alerts create · Create Alert Rule · -
+aventure alerts delete · Delete Alert Rule · --alert-id
+aventure alerts get · Get Alert Rule · --alert-id
+aventure alerts list · List Alert Rules · -
+aventure alerts patch · Update Alert Rule · --alert-id
 aventure content list · List Content · -
 aventure content search · Search Content · --query
 aventure enrichments enrich · Enrich Companies, People, or a News Article's Mentions · -
@@ -41,6 +46,9 @@ aventure unique-ids lookup · Find Who an Identifier Belongs To · --id-type --i
 aventure url-types list · List URL Types · -
 aventure web search · Search the Live Web · --search
 aventure addresses links list · List Address Links · --address-id
+aventure alerts events list · List Alert Events · -
+aventure alerts subscriptions subscribe · Subscribe to Alert Events Webhook · --arguments-alert-id --delivery-mode --delivery-url --name
+aventure alerts subscriptions unsubscribe · Unsubscribe From Alert Events Webhook · --arguments-alert-id --delivery-url --name
 aventure app followed-activity list · List Followed Company Activity · --type
 aventure app news-alerts list · List News Alerts · -
 aventure app notifications list · List Notifications · -
@@ -77,6 +85,7 @@ aventure entities blog-posts get · Get One Company Blog Post · --entity-id --b
 aventure entities blog-posts list · List a Company's Blog Posts · --entity-id
 aventure entities brand get · Get a Company's Names, Logos, Links, and Tags · -
 aventure entities classifications list · List a Company's Classifications · --entity-id
+aventure entities comparables-snapshot get · Batch Comparables & Valuation Snapshot · --entity-id
 aventure entities competitors list · List Company Competitor Landscape · --entity-id
 aventure entities contact-details list · List a Company's Contact Details · --entity-id
 aventure entities employee-counts list · List a Company's Headcount Over Time · --entity-id
@@ -190,6 +199,7 @@ aventure teams tables create · Create a Data Table · --team-id --name
 aventure teams tables list · List Data Tables for a Team · --team-id
 aventure teams views list · List Team Share Views · --team-id
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
+aventure alerts events by-alert-id list · List Events for One Alert Rule · --alert-id
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
 aventure billing credit-purchases by-key get · Read a Prepaid Credit Purchase Confirmation by Idempotency-Key · --idempotency-key

@@ -1,0 +1,1 @@
+import{a as e,d as t}from"./result-envelope-Bo2X5zzl.js";import"./operations-metadata-zSyRURvf.js";import"node:path";import"node:fs";import"node:os";import"node:fs/promises";import"node:crypto";function n(n,r,i,a){let o=Number(r);return!Number.isInteger(o)||o<i||o>a?e(`${n} must be an integer between ${i} and ${a}, got "${r}"`):t(`${n} parsed`,o)}export{n as parseBoundedInt};

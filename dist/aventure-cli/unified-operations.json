@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-10T22:18:23.098Z",
-  "totalOperations": 201,
+  "generatedAt": "2026-12-11T03:15:11.666Z",
+  "totalOperations": 206,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -39,6 +39,81 @@
       "bodySchemaName": null,
       "bodySchemaImport": null,
       "auth": "none",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listAlerts",
+      "method": "GET",
+      "path": "/v1/alerts",
+      "resource": "alerts",
+      "intent": "read",
+      "cliCommand": "alerts list",
+      "cliPath": [
+        "alerts",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getAlert",
+      "method": "GET",
+      "path": "/v1/alerts/{alertId}",
+      "resource": "alerts",
+      "intent": "read",
+      "cliCommand": "alerts get",
+      "cliPath": [
+        "alerts",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listSingleAlertEvents",
+      "method": "GET",
+      "path": "/v1/alerts/{alertId}/events",
+      "resource": "alerts",
+      "intent": "read",
+      "cliCommand": "alerts events by-alert-id list",
+      "cliPath": [
+        "alerts",
+        "events",
+        "by-alert-id",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listAlertEvents",
+      "method": "GET",
+      "path": "/v1/alerts/events",
+      "resource": "alerts",
+      "intent": "read",
+      "cliCommand": "alerts events list",
+      "cliPath": [
+        "alerts",
+        "events",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
       "scope": "read",
       "destructive": false
     },
@@ -1432,6 +1507,25 @@
       "bodySchemaName": null,
       "bodySchemaImport": null,
       "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getEntityComparablesSnapshot",
+      "method": "POST",
+      "path": "/v1/entities/comparables-snapshot",
+      "resource": "entities",
+      "intent": "read",
+      "cliCommand": "entities comparables-snapshot get",
+      "cliPath": [
+        "entities",
+        "comparables-snapshot",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": "EntityComparablesLookupSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/entity/comparables-lookup",
+      "auth": "read",
       "scope": "read",
       "destructive": false
     },
