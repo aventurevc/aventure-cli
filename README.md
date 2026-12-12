@@ -50,19 +50,18 @@ Docs: https://docs.aventure.vc/cli
 
 ## Free vs. Paid
 
-- Essential (free): 25 company and 25 person profile views, 25 web searches,
-  and 250 brand lookups a month; 5 plain-English searches and 20 name lookups
-  a day.
-- AI Plus ($49/mo or $490/yr): plain-English questions, including competitor,
-  provider, and investor-activity questions, with no daily cap; 30 company and 30
-  person research requests, 500 company and 500 person profile views, 200 web
-  searches, and 5,000 brand lookups a month; saved lists; unlimited search
-  results; industry briefs.
-- AI Pro ($199/mo or $1,999/yr): plain-English questions with no daily cap;
-  270 company and 270 person research requests, 5,000 company and 5,000 person
-  profile views, 1,000 web searches, and 50,000 brand lookups a month.
+- Essential (free): limited monthly profile views, web searches, and brand
+  lookups, plus a daily allowance of plain-English searches and name lookups.
+- AI Plus: plain-English questions, including competitor, provider, and
+  investor-activity questions, with no daily cap; higher monthly research,
+  profile view, web search, and brand lookup allowances; saved lists;
+  unlimited search results; industry briefs.
+- AI Pro: plain-English questions with no daily cap and the highest monthly
+  allowances.
 
-[See plans and pricing](https://aventure.vc/pricing)
+Current prices and allowances are on the
+[pricing page](https://aventure.vc/pricing); `aventure billing plans list` prints
+them from the API.
 
 ## Find a Company
 
@@ -114,7 +113,7 @@ limit you reached and how to upgrade.
 
 ```sh
 aventure billing subscription get                        # your plan and usage
-aventure billing plans list                              # monthly and annual prices
+aventure billing plans list                              # current plans and prices
 aventure billing plan-changes create --plan <plan>       # upgrade a paid plan with the card on file
 aventure billing checkout-sessions create --plan <plan>  # subscribe from the free plan
 ```
