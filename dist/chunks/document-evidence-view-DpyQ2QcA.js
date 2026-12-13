@@ -1,0 +1,1 @@
+import{Bt as e,sr as t,yr as n}from"./v4-CHVguhE2.js";var r=e([`LEGACY`,`ARTICLE_V1`]),i=Object.assign(n([r,t()]),{enum:r.enum});export{i as t};
