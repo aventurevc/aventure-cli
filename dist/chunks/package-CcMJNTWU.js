@@ -1,0 +1,1 @@
+export{c as readRuntimePackage}from"./package-DpHuQN3D.js";
