@@ -50,6 +50,7 @@ aventure alerts events list · List Alert Events · -
 aventure alerts subscriptions subscribe · Subscribe to Alert Events Webhook · --arguments-alert-id --delivery-mode --delivery-url --name
 aventure alerts subscriptions unsubscribe · Unsubscribe From Alert Events Webhook · --arguments-alert-id --delivery-url --name
 aventure app followed-activity list · List Followed Company Activity · --type
+aventure app landing-pages get · Get Service Landing Page Catalog · -
 aventure app news-alerts list · List News Alerts · -
 aventure app notifications list · List Notifications · -
 aventure app saved-lists get · Get Saved List · --saved-list-id
