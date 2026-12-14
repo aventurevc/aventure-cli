@@ -265,7 +265,24 @@ export function main(args = process.argv.slice(2), env = process.env, platformNa
   const packageJson = readPackageJson();
   const bins = cliBins(packageJson);
   if (bins.length === 0) return;
+  const zshBinIndex = args.indexOf("--zsh-bin");
+  const zshBin = zshBinIndex === -1 ? undefined : args[zshBinIndex + 1];
+  if (zshBinIndex !== -1 && (zshBin === undefined || !isAbsolute(zshBin))) {
+    throw new Error("--zsh-bin requires an absolute executable path");
+  }
   if (args.includes("--status")) {
+    if (zshBin !== undefined) {
+      const targets = allTargets(bins, env, zshBin).filter((target) => target.shell === "zsh");
+      if (targets.length === 0) throw new Error("No zsh completion loader path is configured");
+      for (const { file, contents } of targets) {
+        refuseSymlink(file);
+        if (readFileSync(file, "utf8") !== contents) {
+          throw new Error(`zsh completion does not use the requested executable: ${file}`);
+        }
+      }
+      console.log("verified stable zsh completion binding");
+      return;
+    }
     for (const target of allTargets(bins, env)) {
       const state = !existsSync(target.file)
         ? "missing"
@@ -282,11 +299,6 @@ export function main(args = process.argv.slice(2), env = process.env, platformNa
       `removed completions: ${[...new Set(removed.map((target) => target.shell))].join(", ") || "none"}`,
     );
     return;
-  }
-  const zshBinIndex = args.indexOf("--zsh-bin");
-  const zshBin = zshBinIndex === -1 ? undefined : args[zshBinIndex + 1];
-  if (zshBinIndex !== -1 && (zshBin === undefined || !isAbsolute(zshBin))) {
-    throw new Error("--zsh-bin requires an absolute executable path");
   }
   const shells = new Set();
   for (const target of installTargets(bins, env, platformName, zshBin)) {
