@@ -200,6 +200,10 @@ aventure teams tables create · Create a Data Table · --team-id --name
 aventure teams tables list · List Data Tables for a Team · --team-id
 aventure teams views list · List Team Share Views · --team-id
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
+aventure vaults documents get · Read a Private Workspace Document · --vault-id --document-id
+aventure vaults rooms list · List Private Workspace Data Rooms · --vault-id
+aventure vaults uploads complete · Complete a Private Workspace Upload · --vault-id --upload-id --transfer-generation --declared-byte-count --filename --idempotency-key --media-type --operation
+aventure vaults uploads reserve · Reserve a Private Workspace Upload · --vault-id --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure alerts events by-alert-id list · List Events for One Alert Rule · --alert-id
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
@@ -229,7 +233,17 @@ aventure search shared slug get · Read a Shared Search by Slug · --record-slug
 aventure teams links emails list · List Share Link Emails · --team-id --link-id
 aventure teams links emails preview · Preview a Share Link Email · --team-id --link-id --email-type
 aventure teams links views list · List Share Link Views · --team-id --link-id
+aventure vaults documents original get · Download a Private Workspace Document Original · --vault-id --document-id
+aventure vaults documents versions list · List Private Workspace Document Versions · --vault-id --document-id
+aventure vaults rooms grants create · Grant Access to a Data Room · --vault-id --room-id
+aventure vaults rooms grants list · List Data Room Access Grants · --vault-id --room-id
+aventure vaults rooms grants revoke · Revoke a Data Room Grant · --vault-id --room-id --grant-id
+aventure vaults rooms items add · Add a Document to a Data Room · --vault-id --room-id
+aventure vaults rooms items list · List Data Room Items · --vault-id --room-id
+aventure vaults rooms permissions list · List Data Room Visitor-Group Permissions · --vault-id --room-id
+aventure vaults rooms permissions update · Update Data Room Visitor-Group Permission Matrix · --vault-id --room-id
 aventure web searches jobs get · Get an Async Web Search Job · --job-id
 aventure research runs draft sections put · Edit a Research Draft Section · --run-id --section-key --expected-version --key --origin --title
 aventure research runs draft sources get · Get a Research Draft's Sources · --run-id
+aventure vaults documents versions processing get · Read Private Workspace Document Version Processing Status · --vault-id --document-id --version-id
 aventure research runs draft sections writes get · Get a Research Draft Section Write · --run-id --section-key --write-id

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-16T05:44:24.450Z",
-  "totalOperations": 207,
+  "generatedAt": "2026-12-16T06:54:52.773Z",
+  "totalOperations": 218,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -3883,6 +3883,225 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getDocument",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/documents/{documentId}",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults documents get",
+      "cliPath": [
+        "vaults",
+        "documents",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listVaultDocumentVersions",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/documents/{documentId}/versions",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults documents versions list",
+      "cliPath": [
+        "vaults",
+        "documents",
+        "versions",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getVaultDocumentProcessing",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/documents/{documentId}/versions/{versionId}/processing",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults documents versions processing get",
+      "cliPath": [
+        "vaults",
+        "documents",
+        "versions",
+        "processing",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listVaultDataRooms",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms list",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listRoomGrants",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/grants",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms grants list",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "grants",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createRoomGrant",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/grants",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms grants create",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "grants",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomMemberGrantMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-member-grant-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "revokeRoomGrant",
+      "method": "DELETE",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/grants/{grantId}",
+      "resource": "vaults",
+      "intent": "delete",
+      "cliCommand": "vaults rooms grants revoke",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "grants",
+        "revoke"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "listRoomItems",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms items list",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "addRoomItem",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms items add",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "add"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultDataRoomItemMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/data-room-item-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listRoomPermissions",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/permissions",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms permissions list",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "permissions",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateRoomPermissions",
+      "method": "PUT",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/permissions",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms permissions update",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "permissions",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomPermissionMatrixMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-permission-matrix-mutation",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
