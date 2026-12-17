@@ -1,0 +1,1 @@
+export{t as GENERATED_OPENAPI_COMMAND_SPECS}from"./openapi-commands-CTN1Wvz8.js";
