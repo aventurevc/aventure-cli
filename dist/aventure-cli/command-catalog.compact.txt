@@ -17,7 +17,8 @@ aventure entities search · Search Companies, Products, and Services · -
 aventure help ask · Answer a Natural-Language Platform Help Question · --question
 aventure incoming-requests get · Get an Incoming Request · --recipient-id
 aventure incoming-requests list · List Incoming Requests · -
-aventure incoming-requests submit · Submit an Incoming Request Response · --recipient-id --existing-document-id
+aventure incoming-requests parse · Parse a File for an Incoming Request · --recipient-id
+aventure incoming-requests submit · Submit an Incoming Request Response · --recipient-id
 aventure lookup mentions · Look Up a Profile, Post, Page, or File and Identify Every Company and Person It Names · -
 aventure news get · Get One News Article · --news-id
 aventure news list · List News Articles, Including a Company's or Person's News · -
@@ -39,7 +40,11 @@ aventure search link · Search From a Page URL · --url
 aventure tables delete · Delete a Data Table · --table-id
 aventure tables export · Export a Data Table · --table-id
 aventure tables get · Read a Data Table · --table-id
+aventure tables parse · Deterministically Parse a File for a Data Table · --table-id
 aventure tables update · Update a Data Table · --table-id
+aventure tasks close · Close or Revoke a Team Task · --task-id
+aventure tasks get · Get a Team Task · --task-id
+aventure tasks update · Update a Team Task · --task-id
 aventure teams get · Read a Team · --team-id
 aventure teams list · List Teams · -
 aventure unique-ids lookup · Find Who an Identifier Belongs To · --id-type --identifier
@@ -164,7 +169,7 @@ aventure relationships people delete · Remove a Relationship Person · --relati
 aventure relationships people update · Update a Relationship Person · --relationship-id --person-id
 aventure requests emails list · List Outbound Emails for a Team Request · --request-id
 aventure requests preview get · Preview a Team Request Before Sending · --request-id
-aventure requests recipients add · Add Recipients to a Team Request · --request-id --relationship-id
+aventure requests recipients add · Add Recipients to a Team Request · --request-id
 aventure requests recipients list · List Recipients in a Team Request · --request-id
 aventure requests slots add · Add a Request Slot · --request-id
 aventure requests slots delete · Delete a Request Slot · --request-id --slot-id
@@ -182,8 +187,13 @@ aventure search shared list · List Shared Search Answers · -
 aventure search suggestions list · List Suggested Search Queries · -
 aventure tables entries delete · Delete a Data Table Entry · --table-id --entry-id
 aventure tables entries list · List Data Table Entries · --table-id
-aventure tables entries upsert · Create or Update a Data Table Entry · --table-id --period-key --portfolio-company-id --source-type
+aventure tables entries upsert · Create or Update a Data Table Entry · --table-id --period-key --portfolio-company-id
 aventure tables template download · Download a Data Table Template · --table-id
+aventure tasks requests assign · Send or Assign a Task as Requests · --task-id
+aventure tasks share-link ensure · Create or Read a Task Self-Onboarding Share Link · --task-id
+aventure tasks slots add · Add a Task Deliverable Slot · --task-id
+aventure tasks slots delete · Delete a Task Deliverable Slot · --task-id --slot-id
+aventure tasks slots update · Update a Task Deliverable Slot · --task-id --slot-id
 aventure teams links create · Create a Share Link · --team-id
 aventure teams links get · Read a Share Link · --team-id --link-id
 aventure teams links list · List Share Links · --team-id
@@ -194,10 +204,12 @@ aventure teams links update · Update a Share Link · --team-id --link-id
 aventure teams relationships bulk-import · Bulk Import Team Relationships · --team-id --default-target-type --dry-run --update-existing
 aventure teams relationships create · Add a Team Relationship · --team-id --name --status --target-type
 aventure teams relationships list · List Team Relationships · --team-id
-aventure teams requests create · Create a Team Request · --team-id --mode --title
+aventure teams requests create · Create a Team Request · --team-id --title
 aventure teams requests list · List Team Requests · --team-id
 aventure teams tables create · Create a Data Table · --team-id --name
 aventure teams tables list · List Data Tables for a Team · --team-id
+aventure teams tasks create · Create a Team Task · --team-id --title
+aventure teams tasks list · List Team Tasks · --team-id
 aventure teams views list · List Team Share Views · --team-id
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
 aventure vaults documents get · Read a Private Workspace Document · --vault-id --document-id

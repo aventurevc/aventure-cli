@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-17T22:07:45.287Z",
-  "totalOperations": 218,
+  "generatedAt": "2026-12-17T22:29:25.420Z",
+  "totalOperations": 230,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -1928,6 +1928,24 @@
       "destructive": false
     },
     {
+      "operationId": "parseIncomingRequestFile",
+      "method": "POST",
+      "path": "/v1/incoming-requests/{recipientId}/parse",
+      "resource": "incoming-requests",
+      "intent": "write",
+      "cliCommand": "incoming-requests parse",
+      "cliPath": [
+        "incoming-requests",
+        "parse"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultTableParseSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/table-parse",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "submitIncomingRequest",
       "method": "POST",
       "path": "/v1/incoming-requests/{recipientId}/submit",
@@ -3450,6 +3468,173 @@
       "destructive": true
     },
     {
+      "operationId": "parseVaultTableFile",
+      "method": "POST",
+      "path": "/v1/tables/{tableId}/parse",
+      "resource": "tables",
+      "intent": "write",
+      "cliCommand": "tables parse",
+      "cliPath": [
+        "tables",
+        "parse"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultTableParseSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/table-parse",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "closeTeamTask",
+      "method": "DELETE",
+      "path": "/v1/tasks/{taskId}",
+      "resource": "tasks",
+      "intent": "delete",
+      "cliCommand": "tasks close",
+      "cliPath": [
+        "tasks",
+        "close"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getTeamTask",
+      "method": "GET",
+      "path": "/v1/tasks/{taskId}",
+      "resource": "tasks",
+      "intent": "read",
+      "cliCommand": "tasks get",
+      "cliPath": [
+        "tasks",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateTeamTask",
+      "method": "PATCH",
+      "path": "/v1/tasks/{taskId}",
+      "resource": "tasks",
+      "intent": "write",
+      "cliCommand": "tasks update",
+      "cliPath": [
+        "tasks",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamTaskMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/task-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "assignTeamTaskRequests",
+      "method": "POST",
+      "path": "/v1/tasks/{taskId}/requests",
+      "resource": "tasks",
+      "intent": "write",
+      "cliCommand": "tasks requests assign",
+      "cliPath": [
+        "tasks",
+        "requests",
+        "assign"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamTaskAssignSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/task-assign",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "ensureTeamTaskShareLink",
+      "method": "POST",
+      "path": "/v1/tasks/{taskId}/share-link",
+      "resource": "tasks",
+      "intent": "write",
+      "cliCommand": "tasks share-link ensure",
+      "cliPath": [
+        "tasks",
+        "share-link",
+        "ensure"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "addTeamTaskSlot",
+      "method": "POST",
+      "path": "/v1/tasks/{taskId}/slots",
+      "resource": "tasks",
+      "intent": "write",
+      "cliCommand": "tasks slots add",
+      "cliPath": [
+        "tasks",
+        "slots",
+        "add"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamRequestSlotMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/request-slot-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteTeamTaskSlot",
+      "method": "DELETE",
+      "path": "/v1/tasks/{taskId}/slots/{slotId}",
+      "resource": "tasks",
+      "intent": "delete",
+      "cliCommand": "tasks slots delete",
+      "cliPath": [
+        "tasks",
+        "slots",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updateTeamTaskSlot",
+      "method": "PATCH",
+      "path": "/v1/tasks/{taskId}/slots/{slotId}",
+      "resource": "tasks",
+      "intent": "write",
+      "cliCommand": "tasks slots update",
+      "cliPath": [
+        "tasks",
+        "slots",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamRequestSlotMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/request-slot-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listTeams",
       "method": "GET",
       "path": "/v1/teams",
@@ -3807,6 +3992,44 @@
       "mcpTool": "aventure_write",
       "bodySchemaName": "VaultTableCreateSchema",
       "bodySchemaImport": "@aventurevc/api-schemas/vault/table-create",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamTasks",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/tasks",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams tasks list",
+      "cliPath": [
+        "teams",
+        "tasks",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createTeamTask",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/tasks",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams tasks create",
+      "cliPath": [
+        "teams",
+        "tasks",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamTaskCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/task-create",
       "auth": "bearer",
       "scope": "write",
       "destructive": false
