@@ -79,7 +79,7 @@ aventure billing plan-changes create · Change the Subscription Plan · --plan
 aventure billing plans list · List Subscription Tiers and Plans · -
 aventure billing portal-sessions create · Create a Hosted Billing Portal Session · -
 aventure billing subscription get · Read the Current Billing Subscription · -
-aventure billing subscription update · Cancel or Resume the Subscription · -
+aventure billing subscription update · Update, Cancel, or Resume the Subscription · -
 aventure content facets list · Count One Owner's Publications · -
 aventure directory exports create · Export Directory Records · --directory --page --size
 aventure directory shared create · Share a Directory View · -
