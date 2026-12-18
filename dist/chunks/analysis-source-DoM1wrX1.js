@@ -1,0 +1,1 @@
+import{Sr as e,Yn as t}from"./v4-tqHhdvnc.js";import{t as n}from"./research-public-source-DIWRWvoI.js";var r=t({publicSource:n.nullish(),sourceDocumentId:e()});export{r as t};
