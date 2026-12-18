@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-17T22:29:25.420Z",
-  "totalOperations": 230,
+  "generatedAt": "2026-12-18T07:41:38.134Z",
+  "totalOperations": 237,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -191,6 +191,144 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getAppOutreach",
+      "method": "GET",
+      "path": "/v1/app/outreach",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app outreach get",
+      "cliPath": [
+        "app",
+        "outreach",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateAppOutreach",
+      "method": "PATCH",
+      "path": "/v1/app/outreach",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app outreach update",
+      "cliPath": [
+        "app",
+        "outreach",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "ContactOutreachMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/outreach-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listAppOutreachTemplates",
+      "method": "GET",
+      "path": "/v1/app/outreach/templates",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app outreach templates list",
+      "cliPath": [
+        "app",
+        "outreach",
+        "templates",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createAppOutreachTemplate",
+      "method": "POST",
+      "path": "/v1/app/outreach/templates",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app outreach templates create",
+      "cliPath": [
+        "app",
+        "outreach",
+        "templates",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "ContactEmailTemplateMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/email-template-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteAppOutreachTemplate",
+      "method": "DELETE",
+      "path": "/v1/app/outreach/templates/{templateId}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app outreach templates delete",
+      "cliPath": [
+        "app",
+        "outreach",
+        "templates",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getAppOutreachTemplate",
+      "method": "GET",
+      "path": "/v1/app/outreach/templates/{templateId}",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app outreach templates get",
+      "cliPath": [
+        "app",
+        "outreach",
+        "templates",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateAppOutreachTemplate",
+      "method": "PATCH",
+      "path": "/v1/app/outreach/templates/{templateId}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app outreach templates update",
+      "cliPath": [
+        "app",
+        "outreach",
+        "templates",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "ContactEmailTemplateMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/email-template-mutation",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {

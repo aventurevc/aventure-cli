@@ -1,1 +1,0 @@
-export{c as GENERATED_COMMAND_INDEX,s as withRenamedCommandIndexAliases}from"./openapi-command-index-Cy3T8Ok2.js";

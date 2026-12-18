@@ -58,6 +58,8 @@ aventure app followed-activity list · List Followed Company Activity · --type
 aventure app landing-pages get · Get Service Landing Page Catalog · -
 aventure app news-alerts list · List News Alerts · -
 aventure app notifications list · List Notifications · -
+aventure app outreach get · Get Outreach Status and History · -
+aventure app outreach update · Update Manual Outreach Status · -
 aventure app saved-lists get · Get Saved List · --saved-list-id
 aventure app saved-lists list · List Saved Lists · -
 aventure app saved-views get · Get Saved View · --saved-view-id
@@ -217,6 +219,11 @@ aventure vaults rooms list · List Private Workspace Data Rooms · --vault-id
 aventure vaults uploads complete · Complete a Private Workspace Upload · --vault-id --upload-id --transfer-generation --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure vaults uploads reserve · Reserve a Private Workspace Upload · --vault-id --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure alerts events by-alert-id list · List Events for One Alert Rule · --alert-id
+aventure app outreach templates create · Create a Personal Outreach Template · -
+aventure app outreach templates delete · Delete a Personal Outreach Template · --template-id
+aventure app outreach templates get · Get a Personal Outreach Template · --template-id
+aventure app outreach templates list · List Personal Outreach Templates · -
+aventure app outreach templates update · Update a Personal Outreach Template · --template-id
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
 aventure billing credit-purchases by-key get · Read a Prepaid Credit Purchase Confirmation by Idempotency-Key · --idempotency-key
