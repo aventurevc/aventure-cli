@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-20T20:46:39.397Z",
-  "totalOperations": 244,
+  "generatedAt": "2026-12-20T22:42:32.791Z",
+  "totalOperations": 249,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -156,6 +156,26 @@
       "destructive": false
     },
     {
+      "operationId": "completeMcpServerAuthorizationByState",
+      "method": "POST",
+      "path": "/v1/app/mcp-server-authorizations/completions",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app mcp-server-authorizations completions complete",
+      "cliPath": [
+        "app",
+        "mcp-server-authorizations",
+        "completions",
+        "complete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "McpServerAuthorizationCompletionMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/mcp/server-authorization-completion-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listMcpServerPresets",
       "method": "GET",
       "path": "/v1/app/mcp-server-presets",
@@ -191,6 +211,83 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createMcpServer",
+      "method": "POST",
+      "path": "/v1/app/mcp-servers",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app mcp-servers create",
+      "cliPath": [
+        "app",
+        "mcp-servers",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "McpServerMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/mcp/server-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteMcpServer",
+      "method": "DELETE",
+      "path": "/v1/app/mcp-servers/{serverKey}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app mcp-servers delete",
+      "cliPath": [
+        "app",
+        "mcp-servers",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updateMcpServer",
+      "method": "PATCH",
+      "path": "/v1/app/mcp-servers/{serverKey}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app mcp-servers update",
+      "cliPath": [
+        "app",
+        "mcp-servers",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "McpServerMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/mcp/server-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "startMcpServerAuthorization",
+      "method": "POST",
+      "path": "/v1/app/mcp-servers/{serverKey}/authorizations",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app mcp-servers authorizations start",
+      "cliPath": [
+        "app",
+        "mcp-servers",
+        "authorizations",
+        "start"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "McpServerAuthorizationMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/mcp/server-authorization-mutation",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
