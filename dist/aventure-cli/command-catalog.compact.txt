@@ -56,6 +56,8 @@ aventure alerts subscriptions subscribe · Subscribe to Alert Events Webhook · 
 aventure alerts subscriptions unsubscribe · Unsubscribe From Alert Events Webhook · --arguments-alert-id --delivery-url --name
 aventure app followed-activity list · List Followed Company Activity · --type
 aventure app landing-pages get · Get Service Landing Page Catalog · -
+aventure app mcp-server-presets list · List MCP Server Presets · -
+aventure app mcp-servers list · List the Caller's MCP Servers · -
 aventure app news-alerts list · List News Alerts · -
 aventure app notifications list · List Notifications · -
 aventure app outreach get · Get Outreach Status and History · -
@@ -150,6 +152,8 @@ aventure people addresses list · List a Person's Addresses · --person-id
 aventure people blog-posts get · Get One Person Blog Post · --person-id --blog-post-id
 aventure people blog-posts list · List a Person's Blog Posts · --person-id
 aventure people contact-details list · List a Person's Contact Details · --person-id
+aventure people contact-enrichments enrich · Enrich a Person's Business Contact Info · --person-id
+aventure people contact-enrichments get · Check Contact-Enrichment Eligibility for a Person · --person-id
 aventure people enrichments enrich · Enrich One Person · --person-id
 aventure people entities get · Get One of a Person's Roles at a Company · --person-id --association-id
 aventure people entities list · List a Person's Roles at Companies · --person-id
@@ -219,11 +223,14 @@ aventure vaults rooms list · List Private Workspace Data Rooms · --vault-id
 aventure vaults uploads complete · Complete a Private Workspace Upload · --vault-id --upload-id --transfer-generation --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure vaults uploads reserve · Reserve a Private Workspace Upload · --vault-id --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure alerts events by-alert-id list · List Events for One Alert Rule · --alert-id
+aventure app mcp-servers calls call · Call a Configured Remote MCP Tool · --server-key
+aventure app mcp-servers tools list · Discover Configured Remote MCP Tools · --server-key
 aventure app outreach templates create · Create a Personal Outreach Template · -
 aventure app outreach templates delete · Delete a Personal Outreach Template · --template-id
 aventure app outreach templates get · Get a Personal Outreach Template · --template-id
 aventure app outreach templates list · List Personal Outreach Templates · -
 aventure app outreach templates update · Update a Personal Outreach Template · --template-id
+aventure app saved-lists contact-enrichments enrich · Enrich Contacts for a Saved List via Connected Apollo · --saved-list-id
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
 aventure billing credit-purchases by-key get · Read a Prepaid Credit Purchase Confirmation by Idempotency-Key · --idempotency-key
@@ -243,6 +250,7 @@ aventure entities search jobs get · Get an Async Semantic Entity Search · --jo
 aventure entities similar summary list · Get Similar Company Summaries by ID · --entity-id
 aventure entities texts types list · List the Accepted Company Text Types · -
 aventure news subscriptions test-events send · Send a Test News Event · --subscription-id
+aventure people contact-enrichments batch-eligibility get · Check Contact-Enrichment Eligibility for a Batch of People · --person-id
 aventure research runs draft get · Get a Research Run Draft · --run-id
 aventure research runs events list · Read a Research Run's Events · --run-id
 aventure research runs presets list · List Research Presets · -

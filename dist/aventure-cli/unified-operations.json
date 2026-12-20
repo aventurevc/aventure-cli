@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-20T02:04:50.954Z",
-  "totalOperations": 237,
+  "generatedAt": "2026-12-20T07:10:24.975Z",
+  "totalOperations": 244,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -152,6 +152,64 @@
       "bodySchemaName": null,
       "bodySchemaImport": null,
       "auth": "none",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listMcpServerPresets",
+      "method": "GET",
+      "path": "/v1/app/mcp-server-presets",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app mcp-server-presets list",
+      "cliPath": [
+        "app",
+        "mcp-server-presets",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listMcpServers",
+      "method": "GET",
+      "path": "/v1/app/mcp-servers",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app mcp-servers list",
+      "cliPath": [
+        "app",
+        "mcp-servers",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listRemoteMcpTools",
+      "method": "GET",
+      "path": "/v1/app/mcp-servers/{serverKey}/tools",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app mcp-servers tools list",
+      "cliPath": [
+        "app",
+        "mcp-servers",
+        "tools",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
       "scope": "read",
       "destructive": false
     },
@@ -365,6 +423,26 @@
       "mcpTool": "aventure_read",
       "bodySchemaName": null,
       "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "enrichSavedListContacts",
+      "method": "POST",
+      "path": "/v1/app/saved-lists/{savedListId}/contact-enrichments",
+      "resource": "app",
+      "intent": "job",
+      "cliCommand": "app saved-lists contact-enrichments enrich",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "contact-enrichments",
+        "enrich"
+      ],
+      "mcpTool": "aventure_job",
+      "bodySchemaName": "ContactEnrichmentMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/enrichment-mutation",
       "auth": "bearer",
       "scope": "read",
       "destructive": false
@@ -2397,6 +2475,44 @@
       "destructive": false
     },
     {
+      "operationId": "getPersonContactEnrichment",
+      "method": "GET",
+      "path": "/v1/people/{personId}/contact-enrichments",
+      "resource": "people",
+      "intent": "read",
+      "cliCommand": "people contact-enrichments get",
+      "cliPath": [
+        "people",
+        "contact-enrichments",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "enrichPersonContact",
+      "method": "POST",
+      "path": "/v1/people/{personId}/contact-enrichments",
+      "resource": "people",
+      "intent": "job",
+      "cliCommand": "people contact-enrichments enrich",
+      "cliPath": [
+        "people",
+        "contact-enrichments",
+        "enrich"
+      ],
+      "mcpTool": "aventure_job",
+      "bodySchemaName": "ContactEnrichmentMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/enrichment-mutation",
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
       "operationId": "enrichPerson",
       "method": "POST",
       "path": "/v1/people/{personId}/enrichments",
@@ -2634,6 +2750,26 @@
       "cliPath": [
         "people",
         "urls",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getPeopleContactEnrichmentBatchEligibility",
+      "method": "GET",
+      "path": "/v1/people/contact-enrichments/batch-eligibility",
+      "resource": "people",
+      "intent": "read",
+      "cliCommand": "people contact-enrichments batch-eligibility get",
+      "cliPath": [
+        "people",
+        "contact-enrichments",
+        "batch-eligibility",
         "get"
       ],
       "mcpTool": "aventure_read",
