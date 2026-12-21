@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-20T22:42:32.791Z",
-  "totalOperations": 249,
+  "generatedAt": "2026-12-21T07:12:36.670Z",
+  "totalOperations": 289,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -116,6 +116,44 @@
       "auth": "bearer",
       "scope": "read",
       "destructive": false
+    },
+    {
+      "operationId": "listContactEmailSenders",
+      "method": "GET",
+      "path": "/v1/app/email-senders",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app email-senders list",
+      "cliPath": [
+        "app",
+        "email-senders",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "disconnectContactEmailSender",
+      "method": "DELETE",
+      "path": "/v1/app/email-senders/{senderId}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app email-senders disconnect",
+      "cliPath": [
+        "app",
+        "email-senders",
+        "disconnect"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
     },
     {
       "operationId": "listFollowedActivity",
@@ -330,6 +368,82 @@
       "destructive": false
     },
     {
+      "operationId": "removeNewsAlert",
+      "method": "DELETE",
+      "path": "/v1/app/news-alerts/{entityId}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app news-alerts remove",
+      "cliPath": [
+        "app",
+        "news-alerts",
+        "remove"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "addNewsAlert",
+      "method": "PUT",
+      "path": "/v1/app/news-alerts/{entityId}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app news-alerts add",
+      "cliPath": [
+        "app",
+        "news-alerts",
+        "add"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listNotificationSettings",
+      "method": "GET",
+      "path": "/v1/app/notification-settings",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app notification-settings list",
+      "cliPath": [
+        "app",
+        "notification-settings",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateNotificationSetting",
+      "method": "PATCH",
+      "path": "/v1/app/notification-settings/{type}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app notification-settings update",
+      "cliPath": [
+        "app",
+        "notification-settings",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "NotificationSettingMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/notification/setting-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listNotifications",
       "method": "GET",
       "path": "/v1/app/notifications",
@@ -346,6 +460,64 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteNotification",
+      "method": "DELETE",
+      "path": "/v1/app/notifications/{notificationId}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app notifications delete",
+      "cliPath": [
+        "app",
+        "notifications",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updateNotification",
+      "method": "PATCH",
+      "path": "/v1/app/notifications/{notificationId}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app notifications update",
+      "cliPath": [
+        "app",
+        "notifications",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "NotificationMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/notification/mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "updateNotificationReadState",
+      "method": "PATCH",
+      "path": "/v1/app/notifications/read-state",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app notifications read-state update",
+      "cliPath": [
+        "app",
+        "notifications",
+        "read-state",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "NotificationMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/notification/mutation",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -487,6 +659,82 @@
       "destructive": false
     },
     {
+      "operationId": "getRecentlyEnriched",
+      "method": "GET",
+      "path": "/v1/app/recently-enriched",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app recently-enriched get",
+      "cliPath": [
+        "app",
+        "recently-enriched",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteRecentlyViewed",
+      "method": "DELETE",
+      "path": "/v1/app/recently-viewed",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app recently-viewed delete",
+      "cliPath": [
+        "app",
+        "recently-viewed",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "EntityPersonOwnerSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/entity/person-owner",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getRecentlyViewed",
+      "method": "GET",
+      "path": "/v1/app/recently-viewed",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app recently-viewed get",
+      "cliPath": [
+        "app",
+        "recently-viewed",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createRecentlyViewed",
+      "method": "POST",
+      "path": "/v1/app/recently-viewed",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app recently-viewed create",
+      "cliPath": [
+        "app",
+        "recently-viewed",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "EntityPersonOwnerSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/entity/person-owner",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listSavedLists",
       "method": "GET",
       "path": "/v1/app/saved-lists",
@@ -506,6 +754,44 @@
       "destructive": false
     },
     {
+      "operationId": "createSavedList",
+      "method": "POST",
+      "path": "/v1/app/saved-lists",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-lists create",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedResourceFrontmatterSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/resource-frontmatter",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteSavedList",
+      "method": "DELETE",
+      "path": "/v1/app/saved-lists/{savedListId}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app saved-lists delete",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
       "operationId": "getSavedList",
       "method": "GET",
       "path": "/v1/app/saved-lists/{savedListId}",
@@ -522,6 +808,25 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateSavedList",
+      "method": "PATCH",
+      "path": "/v1/app/saved-lists/{savedListId}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-lists update",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-mutation",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -545,6 +850,126 @@
       "destructive": false
     },
     {
+      "operationId": "deleteSavedListEntities",
+      "method": "DELETE",
+      "path": "/v1/app/saved-lists/{savedListId}/entities",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app saved-lists entities delete",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "entities",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListMembershipSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-membership",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "createSavedListEntities",
+      "method": "POST",
+      "path": "/v1/app/saved-lists/{savedListId}/entities",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-lists entities create",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "entities",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListMembershipSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-membership",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteSavedListNews",
+      "method": "DELETE",
+      "path": "/v1/app/saved-lists/{savedListId}/news",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app saved-lists news delete",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "news",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListNewsMembershipSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-news-membership",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "createSavedListNews",
+      "method": "POST",
+      "path": "/v1/app/saved-lists/{savedListId}/news",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-lists news create",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "news",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListNewsMembershipSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-news-membership",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteSavedListPeople",
+      "method": "DELETE",
+      "path": "/v1/app/saved-lists/{savedListId}/people",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app saved-lists people delete",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "people",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListPersonMembershipSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-person-membership",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "createSavedListPeople",
+      "method": "POST",
+      "path": "/v1/app/saved-lists/{savedListId}/people",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-lists people create",
+      "cliPath": [
+        "app",
+        "saved-lists",
+        "people",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedListPersonMembershipSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/list-person-membership",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listSavedViews",
       "method": "GET",
       "path": "/v1/app/saved-views",
@@ -564,6 +989,44 @@
       "destructive": false
     },
     {
+      "operationId": "createSavedView",
+      "method": "POST",
+      "path": "/v1/app/saved-views",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-views create",
+      "cliPath": [
+        "app",
+        "saved-views",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedViewMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/view-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteSavedView",
+      "method": "DELETE",
+      "path": "/v1/app/saved-views/{savedViewId}",
+      "resource": "app",
+      "intent": "delete",
+      "cliCommand": "app saved-views delete",
+      "cliPath": [
+        "app",
+        "saved-views",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
       "operationId": "getSavedView",
       "method": "GET",
       "path": "/v1/app/saved-views/{savedViewId}",
@@ -580,6 +1043,63 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateSavedView",
+      "method": "PATCH",
+      "path": "/v1/app/saved-views/{savedViewId}",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app saved-views update",
+      "cliPath": [
+        "app",
+        "saved-views",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SavedViewMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/saved/view-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "getSearchSettings",
+      "method": "GET",
+      "path": "/v1/app/search-settings",
+      "resource": "app",
+      "intent": "read",
+      "cliCommand": "app search-settings get",
+      "cliPath": [
+        "app",
+        "search-settings",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateSearchSettings",
+      "method": "PATCH",
+      "path": "/v1/app/search-settings",
+      "resource": "app",
+      "intent": "write",
+      "cliCommand": "app search-settings update",
+      "cliPath": [
+        "app",
+        "search-settings",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "SearchSettingSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/search/setting",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -602,6 +1122,144 @@
       "destructive": false
     },
     {
+      "operationId": "suggestAccountCompany",
+      "method": "GET",
+      "path": "/v1/auth/company-suggestion",
+      "resource": "auth",
+      "intent": "read",
+      "cliCommand": "auth company-suggestion suggest",
+      "cliPath": [
+        "auth",
+        "company-suggestion",
+        "suggest"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateCurrentContactSocialProfile",
+      "method": "PATCH",
+      "path": "/v1/auth/me",
+      "resource": "auth",
+      "intent": "write",
+      "cliCommand": "auth me update",
+      "cliPath": [
+        "auth",
+        "me",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "ContactSocialProfileSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/social-profile",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteAccountCompany",
+      "method": "DELETE",
+      "path": "/v1/auth/me/company",
+      "resource": "auth",
+      "intent": "delete",
+      "cliCommand": "auth me company delete",
+      "cliPath": [
+        "auth",
+        "me",
+        "company",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getAccountCompany",
+      "method": "GET",
+      "path": "/v1/auth/me/company",
+      "resource": "auth",
+      "intent": "read",
+      "cliCommand": "auth me company get",
+      "cliPath": [
+        "auth",
+        "me",
+        "company",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "saveAccountCompany",
+      "method": "PUT",
+      "path": "/v1/auth/me/company",
+      "resource": "auth",
+      "intent": "write",
+      "cliCommand": "auth me company save",
+      "cliPath": [
+        "auth",
+        "me",
+        "company",
+        "save"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "AccountCompanyMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/account/company-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "getAccountOnboarding",
+      "method": "GET",
+      "path": "/v1/auth/me/onboarding",
+      "resource": "auth",
+      "intent": "read",
+      "cliCommand": "auth me onboarding get",
+      "cliPath": [
+        "auth",
+        "me",
+        "onboarding",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "advanceAccountOnboarding",
+      "method": "PATCH",
+      "path": "/v1/auth/me/onboarding",
+      "resource": "auth",
+      "intent": "write",
+      "cliCommand": "auth me onboarding advance",
+      "cliPath": [
+        "auth",
+        "me",
+        "onboarding",
+        "advance"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "AccountOnboardingMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/account/onboarding-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "getCurrentAuthPermissions",
       "method": "GET",
       "path": "/v1/auth/me/permissions",
@@ -619,6 +1277,66 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteAccountPerson",
+      "method": "DELETE",
+      "path": "/v1/auth/me/person",
+      "resource": "auth",
+      "intent": "delete",
+      "cliCommand": "auth me person delete",
+      "cliPath": [
+        "auth",
+        "me",
+        "person",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getAccountPerson",
+      "method": "GET",
+      "path": "/v1/auth/me/person",
+      "resource": "auth",
+      "intent": "read",
+      "cliCommand": "auth me person get",
+      "cliPath": [
+        "auth",
+        "me",
+        "person",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "saveAccountPerson",
+      "method": "PUT",
+      "path": "/v1/auth/me/person/{personId}",
+      "resource": "auth",
+      "intent": "write",
+      "cliCommand": "auth me person save",
+      "cliPath": [
+        "auth",
+        "me",
+        "person",
+        "save"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -1169,6 +1887,26 @@
       "mcpTool": "aventure_job",
       "bodySchemaName": "EnrichmentPromptSchema",
       "bodySchemaImport": "@aventurevc/api-schemas/enrichment/prompt",
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getEntityEnrichmentStatus",
+      "method": "GET",
+      "path": "/v1/entities/{entityId}/enrichments/status",
+      "resource": "entities",
+      "intent": "read",
+      "cliCommand": "entities enrichments status get",
+      "cliPath": [
+        "entities",
+        "enrichments",
+        "status",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
       "destructive": false
@@ -2610,6 +3348,25 @@
       "destructive": false
     },
     {
+      "operationId": "sendPersonContactEmail",
+      "method": "POST",
+      "path": "/v1/people/{personId}/emails",
+      "resource": "people",
+      "intent": "write",
+      "cliCommand": "people emails send",
+      "cliPath": [
+        "people",
+        "emails",
+        "send"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "ContactEmailSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/contact/email",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "enrichPerson",
       "method": "POST",
       "path": "/v1/people/{personId}/enrichments",
@@ -2624,6 +3381,26 @@
       "mcpTool": "aventure_job",
       "bodySchemaName": "PersonEnrichmentPromptSchema",
       "bodySchemaImport": "@aventurevc/api-schemas/person/enrichment-prompt",
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getPersonEnrichmentStatus",
+      "method": "GET",
+      "path": "/v1/people/{personId}/enrichments/status",
+      "resource": "people",
+      "intent": "read",
+      "cliCommand": "people enrichments status get",
+      "cliPath": [
+        "people",
+        "enrichments",
+        "status",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
       "destructive": false

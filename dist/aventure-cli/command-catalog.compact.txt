@@ -54,6 +54,8 @@ aventure addresses links list · List Address Links · --address-id
 aventure alerts events list · List Alert Events · -
 aventure alerts subscriptions subscribe · Subscribe to Alert Events Webhook · --arguments-alert-id --delivery-mode --delivery-url --name
 aventure alerts subscriptions unsubscribe · Unsubscribe From Alert Events Webhook · --arguments-alert-id --delivery-url --name
+aventure app email-senders disconnect · Disconnect a Personal Email Sender · --sender-id
+aventure app email-senders list · List Personal Email Senders · -
 aventure app followed-activity list · List Followed Company Activity · --type
 aventure app landing-pages get · Get Service Landing Page Catalog · -
 aventure app mcp-server-presets list · List MCP Server Presets · -
@@ -61,17 +63,37 @@ aventure app mcp-servers create · Connect an MCP Server · -
 aventure app mcp-servers delete · Disconnect an MCP Server · --server-key
 aventure app mcp-servers list · List the Caller's MCP Servers · -
 aventure app mcp-servers update · Update an MCP Server · --server-key
+aventure app news-alerts add · Add a News Alert · --entity-id
 aventure app news-alerts list · List News Alerts · -
+aventure app news-alerts remove · Remove a News Alert · --entity-id
+aventure app notification-settings list · List Notification Settings · -
+aventure app notification-settings update · Update One Notification Setting · --type
+aventure app notifications delete · Archive One Notification · --notification-id
 aventure app notifications list · List Notifications · -
+aventure app notifications update · Update One Notification · --notification-id
 aventure app outreach get · Get Outreach Status and History · -
 aventure app outreach update · Update Manual Outreach Status · -
+aventure app recently-enriched get · List Recently Enriched Records · -
+aventure app recently-viewed create · Add a Record to Recently Viewed · -
+aventure app recently-viewed delete · Remove a Record From Recently Viewed · -
+aventure app recently-viewed get · List Recently Viewed Records · -
+aventure app saved-lists create · Create Saved List · --title
+aventure app saved-lists delete · Delete Saved List · --saved-list-id
 aventure app saved-lists get · Get Saved List · --saved-list-id
 aventure app saved-lists list · List Saved Lists · -
+aventure app saved-lists update · Update Saved List (RFC 7396 Merge Patch) · --saved-list-id
+aventure app saved-views create · Create Saved View · -
+aventure app saved-views delete · Delete Saved View · --saved-view-id
 aventure app saved-views get · Get Saved View · --saved-view-id
 aventure app saved-views list · List Saved Views · -
+aventure app saved-views update · Update Saved View (RFC 7396 Merge Patch) · --saved-view-id
+aventure app search-settings get · Get Search Settings · -
+aventure app search-settings update · Update Search Settings · -
 aventure auth api-key get · Get Current API Key · -
 aventure auth api-key revoke · Revoke Current API Key · -
 aventure auth blocked-email-domains list · List Blocked Email Domains · -
+aventure auth company-suggestion suggest · Suggest a Company for the New Account · -
+aventure auth me update · Update Authenticated User's Social Profiles · -
 aventure auth providers get · Get the Sign-In Options · -
 aventure billing additional-usage update · Update Pay as You Go Usage Settings · -
 aventure billing ai-credits get · Read the Current AI Credit Allowance · -
@@ -157,6 +179,7 @@ aventure people blog-posts list · List a Person's Blog Posts · --person-id
 aventure people contact-details list · List a Person's Contact Details · --person-id
 aventure people contact-enrichments enrich · Enrich a Person's Business Contact Info · --person-id
 aventure people contact-enrichments get · Check Contact-Enrichment Eligibility for a Person · --person-id
+aventure people emails send · Submit a Message to a Matched Contact · --person-id --body --intent-id --recipient --sender-id --subject
 aventure people enrichments enrich · Enrich One Person · --person-id
 aventure people entities get · Get One of a Person's Roles at a Company · --person-id --association-id
 aventure people entities list · List a Person's Roles at Companies · --person-id
@@ -230,14 +253,29 @@ aventure app mcp-server-authorizations completions complete · Complete an MCP S
 aventure app mcp-servers authorizations start · Start an MCP Server Sign-In · --server-key --return-origin
 aventure app mcp-servers calls call · Call a Configured Remote MCP Tool · --server-key
 aventure app mcp-servers tools list · Discover Configured Remote MCP Tools · --server-key
+aventure app notifications read-state update · Mark All Notifications Read · -
 aventure app outreach templates create · Create a Personal Outreach Template · -
 aventure app outreach templates delete · Delete a Personal Outreach Template · --template-id
 aventure app outreach templates get · Get a Personal Outreach Template · --template-id
 aventure app outreach templates list · List Personal Outreach Templates · -
 aventure app outreach templates update · Update a Personal Outreach Template · --template-id
 aventure app saved-lists contact-enrichments enrich · Enrich Contacts for a Saved List via Connected Apollo · --saved-list-id
+aventure app saved-lists entities create · Add Saved-List Entities · --saved-list-id --entity-id
+aventure app saved-lists entities delete · Remove Saved-List Entities · --saved-list-id --entity-id
+aventure app saved-lists news create · Add Saved-List News · --saved-list-id --news-id
+aventure app saved-lists news delete · Remove Saved-List News · --saved-list-id --news-id
+aventure app saved-lists people create · Add Saved-List People · --saved-list-id --person-id
+aventure app saved-lists people delete · Remove Saved-List People · --saved-list-id --person-id
+aventure auth me company delete · Remove the Selected Account Company · -
+aventure auth me company get · Read the Selected Account Company · -
+aventure auth me company save · Save an Account Company · --entity-id --website
+aventure auth me onboarding advance · Advance Account Onboarding · --action
+aventure auth me onboarding get · Read Account Onboarding Progress · -
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
+aventure auth me person delete · Remove the Linked Account Person · -
+aventure auth me person get · Read the Linked Account Person · -
+aventure auth me person save · Link an Account Person · --person-id
 aventure billing credit-purchases by-key get · Read a Prepaid Credit Purchase Confirmation by Idempotency-Key · --idempotency-key
 aventure billing subscription complimentary-continuation delete · Undo Keeping the Complimentary Plan on Paid Billing · -
 aventure billing subscription complimentary-continuation update · Keep the Complimentary Plan on Paid Billing · --complimentary-continuation-offer-revision --plan
@@ -247,6 +285,7 @@ aventure directory shared slug get · Read a Shared Directory View by Slug · --
 aventure entities classifications catalog get · Get the Company Classification Taxonomy · -
 aventure entities classifications suggestions list · Suggest Classifications for a Company · --entity-id
 aventure entities classifications tags list · List Classification Tags · -
+aventure entities enrichments status get · Get One Company, Product, or Service Enrichment Status · --entity-id
 aventure entities investors people list · List Person Investors · --entity-id
 aventure entities relationships types list · List Entity Relationship Types · -
 aventure entities research-details types list · List the Accepted Research Detail Types · -
@@ -256,6 +295,7 @@ aventure entities similar summary list · Get Similar Company Summaries by ID ·
 aventure entities texts types list · List the Accepted Company Text Types · -
 aventure news subscriptions test-events send · Send a Test News Event · --subscription-id
 aventure people contact-enrichments batch-eligibility get · Check Contact-Enrichment Eligibility for a Batch of People · --person-id
+aventure people enrichments status get · Get One Person Enrichment Status · --person-id
 aventure research runs draft get · Get a Research Run Draft · --run-id
 aventure research runs events list · Read a Research Run's Events · --run-id
 aventure research runs presets list · List Research Presets · -
