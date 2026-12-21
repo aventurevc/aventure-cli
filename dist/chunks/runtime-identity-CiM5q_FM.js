@@ -1,0 +1,1 @@
+export{r as locateRuntimeManifest}from"./runtime-identity-DgRa2Hup.js";
