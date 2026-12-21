@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-21T07:12:36.670Z",
-  "totalOperations": 289,
+  "generatedAt": "2026-12-21T09:50:03.136Z",
+  "totalOperations": 341,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -1260,6 +1260,26 @@
       "destructive": false
     },
     {
+      "operationId": "enrollAccountOnboarding",
+      "method": "POST",
+      "path": "/v1/auth/me/onboarding",
+      "resource": "auth",
+      "intent": "write",
+      "cliCommand": "auth me onboarding enroll",
+      "cliPath": [
+        "auth",
+        "me",
+        "onboarding",
+        "enroll"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "getCurrentAuthPermissions",
       "method": "GET",
       "path": "/v1/auth/me/permissions",
@@ -1359,6 +1379,25 @@
       "destructive": false
     },
     {
+      "operationId": "updateAdditionalUsage",
+      "method": "PATCH",
+      "path": "/v1/billing/additional-usage",
+      "resource": "billing",
+      "intent": "write",
+      "cliCommand": "billing additional-usage update",
+      "cliPath": [
+        "billing",
+        "additional-usage",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "BillingAdditionalUsageMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/billing/additional-usage-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "getAiCredits",
       "method": "GET",
       "path": "/v1/billing/ai-credits",
@@ -1375,6 +1414,44 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getBillingCheckoutSettlement",
+      "method": "GET",
+      "path": "/v1/billing/checkout-sessions",
+      "resource": "billing",
+      "intent": "read",
+      "cliCommand": "billing checkout-sessions get",
+      "cliPath": [
+        "billing",
+        "checkout-sessions",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createBillingCreditPurchase",
+      "method": "POST",
+      "path": "/v1/billing/credit-purchases",
+      "resource": "billing",
+      "intent": "write",
+      "cliCommand": "billing credit-purchases create",
+      "cliPath": [
+        "billing",
+        "credit-purchases",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "BillingCreditPurchaseMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/billing/credit-purchase-mutation",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -1414,6 +1491,44 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "view",
+      "method": "GET",
+      "path": "/v1/billing/onboarding-credit",
+      "resource": "billing",
+      "intent": "read",
+      "cliCommand": "billing onboarding-credit view",
+      "cliPath": [
+        "billing",
+        "onboarding-credit",
+        "view"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "redeem",
+      "method": "POST",
+      "path": "/v1/billing/onboarding-credit",
+      "resource": "billing",
+      "intent": "write",
+      "cliCommand": "billing onboarding-credit redeem",
+      "cliPath": [
+        "billing",
+        "onboarding-credit",
+        "redeem"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -1513,6 +1628,24 @@
       "destructive": false
     },
     {
+      "operationId": "captureContentScreenshots",
+      "method": "POST",
+      "path": "/v1/content",
+      "resource": "content",
+      "intent": "write",
+      "cliCommand": "content capture",
+      "cliPath": [
+        "content",
+        "capture"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "PublicationCaptureSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/publication/capture",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listContentFacets",
       "method": "GET",
       "path": "/v1/content/facets",
@@ -1547,6 +1680,24 @@
       "bodySchemaImport": "@aventurevc/api-schemas/natural/search",
       "auth": "read",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "requestCoverage",
+      "method": "POST",
+      "path": "/v1/coverage-requests",
+      "resource": "coverage-requests",
+      "intent": "write",
+      "cliCommand": "coverage-requests request",
+      "cliPath": [
+        "coverage-requests",
+        "request"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "CompanyCoverageSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/company/coverage",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -2465,6 +2616,25 @@
       "destructive": false
     },
     {
+      "operationId": "requestEntityUpdate",
+      "method": "POST",
+      "path": "/v1/entities/{entityId}/update-requests",
+      "resource": "entities",
+      "intent": "write",
+      "cliCommand": "entities update-requests request",
+      "cliPath": [
+        "entities",
+        "update-requests",
+        "request"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "RecordCorrectionSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/record/correction",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listEntityUrls",
       "method": "GET",
       "path": "/v1/entities/{entityId}/urls",
@@ -2974,6 +3144,24 @@
       "mcpTool": "aventure_write",
       "bodySchemaName": "IncomingUpdateDraftMutationSchema",
       "bodySchemaImport": "@aventurevc/api-schemas/incoming/update-draft-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "extractIncomingRequestFromFile",
+      "method": "POST",
+      "path": "/v1/incoming-requests/{recipientId}/extract",
+      "resource": "incoming-requests",
+      "intent": "write",
+      "cliCommand": "incoming-requests extract",
+      "cliPath": [
+        "incoming-requests",
+        "extract"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "write",
       "destructive": false
@@ -3593,6 +3781,25 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "requestPersonUpdate",
+      "method": "POST",
+      "path": "/v1/people/{personId}/update-requests",
+      "resource": "people",
+      "intent": "write",
+      "cliCommand": "people update-requests request",
+      "cliPath": [
+        "people",
+        "update-requests",
+        "request"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "RecordCorrectionSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/record/correction",
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -4616,6 +4823,24 @@
       "destructive": true
     },
     {
+      "operationId": "extractVaultTableFromFile",
+      "method": "POST",
+      "path": "/v1/tables/{tableId}/extract",
+      "resource": "tables",
+      "intent": "write",
+      "cliCommand": "tables extract",
+      "cliPath": [
+        "tables",
+        "extract"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "parseVaultTableFile",
       "method": "POST",
       "path": "/v1/tables/{tableId}/parse",
@@ -4801,6 +5026,42 @@
       "destructive": false
     },
     {
+      "operationId": "createTeam",
+      "method": "POST",
+      "path": "/v1/teams",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams create",
+      "cliPath": [
+        "teams",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/create",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteTeam",
+      "method": "DELETE",
+      "path": "/v1/teams/{teamId}",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams delete",
+      "cliPath": [
+        "teams",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
       "operationId": "getTeam",
       "method": "GET",
       "path": "/v1/teams/{teamId}",
@@ -4816,6 +5077,120 @@
       "bodySchemaImport": null,
       "auth": "bearer",
       "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateTeam",
+      "method": "PATCH",
+      "path": "/v1/teams/{teamId}",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams update",
+      "cliPath": [
+        "teams",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamContacts",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/contacts",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams contacts list",
+      "cliPath": [
+        "teams",
+        "contacts",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamInvitations",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/invitations",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams invitations by-team-id list",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "by-team-id",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createTeamInvitation",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/invitations",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams invitations create",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamMemberInvitationCreateSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/member-invitation-create",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "revokeTeamInvitation",
+      "method": "DELETE",
+      "path": "/v1/teams/{teamId}/invitations/{invitationId}",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams invitations revoke",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "revoke"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "resendTeamInvitation",
+      "method": "POST",
+      "path": "/v1/teams/{teamId}/invitations/{invitationId}/resend",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams invitations resend",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "resend"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
       "destructive": false
     },
     {
@@ -5012,6 +5387,121 @@
       "destructive": false
     },
     {
+      "operationId": "deleteTeamLogo",
+      "method": "DELETE",
+      "path": "/v1/teams/{teamId}/logo",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams logo delete",
+      "cliPath": [
+        "teams",
+        "logo",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "uploadTeamLogo",
+      "method": "PUT",
+      "path": "/v1/teams/{teamId}/logo",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams logo upload",
+      "cliPath": [
+        "teams",
+        "logo",
+        "upload"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "listTeamMembers",
+      "method": "GET",
+      "path": "/v1/teams/{teamId}/members",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams members list",
+      "cliPath": [
+        "teams",
+        "members",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "removeTeamMember",
+      "method": "DELETE",
+      "path": "/v1/teams/{teamId}/members/{userId}",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams members remove",
+      "cliPath": [
+        "teams",
+        "members",
+        "remove"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updateTeamMember",
+      "method": "PATCH",
+      "path": "/v1/teams/{teamId}/members/{userId}",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams members update",
+      "cliPath": [
+        "teams",
+        "members",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamMemberMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/member-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "leaveTeam",
+      "method": "DELETE",
+      "path": "/v1/teams/{teamId}/members/me",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams members me leave",
+      "cliPath": [
+        "teams",
+        "members",
+        "me",
+        "leave"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
       "operationId": "listTeamRelationships",
       "method": "GET",
       "path": "/v1/teams/{teamId}/relationships",
@@ -5202,6 +5692,101 @@
       "destructive": false
     },
     {
+      "operationId": "getTeamCompany",
+      "method": "GET",
+      "path": "/v1/teams/company",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams company get",
+      "cliPath": [
+        "teams",
+        "company",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "searchTeamCompany",
+      "method": "POST",
+      "path": "/v1/teams/company",
+      "resource": "teams",
+      "intent": "search",
+      "cliCommand": "teams company search",
+      "cliPath": [
+        "teams",
+        "company",
+        "search"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": "TeamCompanyFilterSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/company-filter",
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listMyTeamInvitations",
+      "method": "GET",
+      "path": "/v1/teams/invitations",
+      "resource": "teams",
+      "intent": "read",
+      "cliCommand": "teams invitations list",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "declineTeamInvitation",
+      "method": "DELETE",
+      "path": "/v1/teams/invitations/{invitationId}",
+      "resource": "teams",
+      "intent": "delete",
+      "cliCommand": "teams invitations decline",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "decline"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "acceptTeamInvitation",
+      "method": "POST",
+      "path": "/v1/teams/invitations/accept",
+      "resource": "teams",
+      "intent": "write",
+      "cliCommand": "teams invitations accept",
+      "cliPath": [
+        "teams",
+        "invitations",
+        "accept"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "TeamInvitationAcceptanceSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/team/invitation-acceptance",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "lookupUniqueId",
       "method": "GET",
       "path": "/v1/unique-ids/lookup",
@@ -5336,6 +5921,298 @@
       "destructive": false
     },
     {
+      "operationId": "createVaultDataRoom",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms create",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultDataRoomMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/data-room-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteVaultDataRoom",
+      "method": "DELETE",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}",
+      "resource": "vaults",
+      "intent": "delete",
+      "cliCommand": "vaults rooms delete",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "getVaultDataRoom",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms get",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "updateVaultDataRoom",
+      "method": "PATCH",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms update",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultDataRoomMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/data-room-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "activateVaultDataRoom",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/activate",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms activate",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "activate"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "archiveVaultDataRoom",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/archive",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms archive",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "archive"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "duplicateVaultDataRoom",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/duplicate",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms duplicate",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "duplicate"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultDataRoomDuplicateMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/data-room-duplicate-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "exportRoomIndex",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/export-index",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms export-index",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "export-index"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "listRoomFolders",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms folders list",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "createRoomFolder",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms folders create",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "create"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultFolderMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/folder-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "deleteRoomFolder",
+      "method": "DELETE",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders/{folderId}",
+      "resource": "vaults",
+      "intent": "delete",
+      "cliCommand": "vaults rooms folders delete",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "delete"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updateRoomFolder",
+      "method": "PATCH",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders/{folderId}",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms folders update",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultFolderMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/folder-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "reorderRoomFolders",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders/reorder",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms folders reorder",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "reorder"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomFolderReorderMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-folder-reorder-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "updateRoomFolderVisibility",
+      "method": "PATCH",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders/visibility",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms folders visibility update",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "visibility",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomFolderVisibilityMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-folder-visibility-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "freezeVaultDataRoom",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/freeze",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms freeze",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "freeze"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listRoomGrants",
       "method": "GET",
       "path": "/v1/vaults/{vaultId}/rooms/{roomId}/grants",
@@ -5436,6 +6313,108 @@
       "destructive": false
     },
     {
+      "operationId": "removeRoomItem",
+      "method": "DELETE",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items/{itemId}",
+      "resource": "vaults",
+      "intent": "delete",
+      "cliCommand": "vaults rooms items remove",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "remove"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": true
+    },
+    {
+      "operationId": "updateRoomItem",
+      "method": "PATCH",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items/{itemId}",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms items update",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultDataRoomItemMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/data-room-item-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "addRoomItemsBatch",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items/batch",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms items batch add",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "batch",
+        "add"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultDataRoomItemBatchMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/data-room-item-batch-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "reorderRoomItems",
+      "method": "PUT",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items/reorder",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms items reorder",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "reorder"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomItemReorderMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-item-reorder-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "updateRoomItemVisibility",
+      "method": "PATCH",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items/visibility",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms items visibility update",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "visibility",
+        "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomItemVisibilityMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-item-visibility-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listRoomPermissions",
       "method": "GET",
       "path": "/v1/vaults/{vaultId}/rooms/{roomId}/permissions",
@@ -5473,6 +6452,27 @@
       "bodySchemaImport": "@aventurevc/api-schemas/vault/room-permission-matrix-mutation",
       "auth": "bearer",
       "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "getRoomEffectivePermission",
+      "method": "GET",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/permissions/effective",
+      "resource": "vaults",
+      "intent": "read",
+      "cliCommand": "vaults rooms permissions effective get",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "permissions",
+        "effective",
+        "get"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
       "destructive": false
     },
     {

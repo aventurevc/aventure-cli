@@ -7,14 +7,17 @@ aventure alerts delete · Delete Alert Rule · --alert-id
 aventure alerts get · Get Alert Rule · --alert-id
 aventure alerts list · List Alert Rules · -
 aventure alerts patch · Update Alert Rule · --alert-id
+aventure content capture · Request Library Screenshots · --include-private --owner-entity-id --page
 aventure content list · List Content · -
 aventure content search · Search Content · --query
+aventure coverage-requests request · Request a Company aVenture Does Not Cover · --url
 aventure enrichments enrich · Enrich Companies, People, or a News Article's Mentions · -
 aventure entities get · Get One Company, Product, or Service by ID · --entity-id
 aventure entities lookup-batch · Look Up Companies in Bulk by ID, Slug, or URL · -
 aventure entities lookup-matches · Look Up Which Company Each Identifier Matches · -
 aventure entities search · Search Companies, Products, and Services · -
 aventure help ask · Answer a Natural-Language Platform Help Question · --question
+aventure incoming-requests extract · Extract Metric Values From a File for an Incoming Request · --recipient-id --file
 aventure incoming-requests get · Get an Incoming Request · --recipient-id
 aventure incoming-requests list · List Incoming Requests · -
 aventure incoming-requests parse · Parse a File for an Incoming Request · --recipient-id
@@ -39,14 +42,18 @@ aventure requests update · Update a Team Request · --request-id
 aventure search link · Search From a Page URL · --url
 aventure tables delete · Delete a Data Table · --table-id
 aventure tables export · Export a Data Table · --table-id
+aventure tables extract · Extract Data Table Values From a File · --table-id --file
 aventure tables get · Read a Data Table · --table-id
 aventure tables parse · Deterministically Parse a File for a Data Table · --table-id
 aventure tables update · Update a Data Table · --table-id
 aventure tasks close · Close or Revoke a Team Task · --task-id
 aventure tasks get · Get a Team Task · --task-id
 aventure tasks update · Update a Team Task · --task-id
+aventure teams create · Create a Team · --idempotency-key --name
+aventure teams delete · Delete a Team · --team-id
 aventure teams get · Read a Team · --team-id
 aventure teams list · List Teams · -
+aventure teams update · Update a Team · --team-id
 aventure unique-ids lookup · Find Who an Identifier Belongs To · --id-type --identifier
 aventure url-types list · List URL Types · -
 aventure web search · Search the Live Web · --search
@@ -98,9 +105,12 @@ aventure auth providers get · Get the Sign-In Options · -
 aventure billing additional-usage update · Update Pay as You Go Usage Settings · -
 aventure billing ai-credits get · Read the Current AI Credit Allowance · -
 aventure billing checkout-sessions create · Create or Reuse a Checkout Session · --plan
+aventure billing checkout-sessions get · Read a Checkout Attempt's Settlement · --attempt
 aventure billing credit-purchases create · Buy Prepaid Usage Credit · --idempotency-key
 aventure billing credit-purchases get · Read a Prepaid Credit Purchase Confirmation · --purchase-id
 aventure billing credit-purchases settle · Settle a Paid Prepaid Credit Purchase · --purchase-id
+aventure billing onboarding-credit redeem · Redeem Promotional Credit · -
+aventure billing onboarding-credit view · Read Promotional Credits · -
 aventure billing plan-change-previews create · Preview a Subscription Plan Change · --plan
 aventure billing plan-changes create · Change the Subscription Plan · --plan
 aventure billing plans list · List Subscription Tiers and Plans · -
@@ -159,6 +169,7 @@ aventure entities trending-news list · List Trending News About a Company · --
 aventure entities types list · List the Accepted typeRecord Values · -
 aventure entities unique-ids get · Get One Company Identifier · --entity-id --unique-id-id
 aventure entities unique-ids list · List a Company's Identifiers · --entity-id
+aventure entities update-requests request · Suggest Updates to One Company, Product, or Service · --entity-id
 aventure entities urls get · Get One Company URL · --entity-id --url-id
 aventure entities urls list · List a Company's URLs · --entity-id
 aventure entities valuations list · List a Company's Valuation Over Time · --entity-id
@@ -194,6 +205,7 @@ aventure people repositories list · List a Person's GitHub Repositories · --pe
 aventure people similar list · List People Similar to One Person · --person-id
 aventure people unique-ids get · Get One Person Identifier · --person-id --unique-id-id
 aventure people unique-ids list · List a Person's Identifiers · --person-id
+aventure people update-requests request · Suggest Updates to One Person · --person-id
 aventure people urls get · Get One Person URL · --person-id --url-id
 aventure people urls list · List Person URLs · --person-id
 aventure relationships people add · Add a Relationship Person · --relationship-id --email --is-primary --name
@@ -226,6 +238,15 @@ aventure tasks share-link ensure · Create or Read a Task Self-Onboarding Share 
 aventure tasks slots add · Add a Task Deliverable Slot · --task-id
 aventure tasks slots delete · Delete a Task Deliverable Slot · --task-id --slot-id
 aventure tasks slots update · Update a Task Deliverable Slot · --task-id --slot-id
+aventure teams company get · Read a Team Company · -
+aventure teams company search · Read the Team Companies of Work Email Hosts · --email-domain
+aventure teams contacts list · List Team Contacts · --team-id --query
+aventure teams invitations accept · Accept a Team Invitation · -
+aventure teams invitations create · Invite Someone to a Team · --team-id --email
+aventure teams invitations decline · Decline a Team Invitation · --invitation-id
+aventure teams invitations list · List My Pending Team Invitations · -
+aventure teams invitations resend · Resend a Team Invitation · --team-id --invitation-id
+aventure teams invitations revoke · Revoke a Team Invitation · --team-id --invitation-id
 aventure teams links create · Create a Share Link · --team-id
 aventure teams links get · Read a Share Link · --team-id --link-id
 aventure teams links list · List Share Links · --team-id
@@ -233,6 +254,11 @@ aventure teams links revoke · Revoke a Share Link · --team-id --link-id
 aventure teams links rotate-token · Rotate a Share Link Token · --team-id --link-id
 aventure teams links send · Send a Share Link by Email · --team-id --link-id --email-type
 aventure teams links update · Update a Share Link · --team-id --link-id
+aventure teams logo delete · Remove a Team Logo · --team-id
+aventure teams logo upload · Upload or Replace a Team Logo · --team-id --file
+aventure teams members list · List Team Members · --team-id
+aventure teams members remove · Remove a Team Member · --team-id --user-id
+aventure teams members update · Update a Team Member · --team-id --user-id
 aventure teams relationships bulk-import · Bulk Import Team Relationships · --team-id --default-target-type --dry-run --update-existing
 aventure teams relationships create · Add a Team Relationship · --team-id --name --status --target-type
 aventure teams relationships list · List Team Relationships · --team-id
@@ -245,7 +271,16 @@ aventure teams tasks list · List Team Tasks · --team-id
 aventure teams views list · List Team Share Views · --team-id
 aventure unique-ids types list · List the Accepted Unique Identifier Types · -
 aventure vaults documents get · Read a Private Workspace Document · --vault-id --document-id
+aventure vaults rooms activate · Activate a Private Workspace Data Room · --vault-id --room-id
+aventure vaults rooms archive · Archive a Private Workspace Data Room · --vault-id --room-id
+aventure vaults rooms create · Create a Private Workspace Data Room · --vault-id
+aventure vaults rooms delete · Delete a Private Workspace Data Room · --vault-id --room-id
+aventure vaults rooms duplicate · Duplicate a Private Workspace Data Room · --vault-id --room-id
+aventure vaults rooms export-index · Export Data Room Index · --vault-id --room-id
+aventure vaults rooms freeze · Freeze a Private Workspace Data Room · --vault-id --room-id
+aventure vaults rooms get · Read a Private Workspace Data Room · --vault-id --room-id
 aventure vaults rooms list · List Private Workspace Data Rooms · --vault-id
+aventure vaults rooms update · Update a Private Workspace Data Room · --vault-id --room-id
 aventure vaults uploads complete · Complete a Private Workspace Upload · --vault-id --upload-id --transfer-generation --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure vaults uploads reserve · Reserve a Private Workspace Upload · --vault-id --declared-byte-count --filename --idempotency-key --media-type --operation
 aventure alerts events by-alert-id list · List Events for One Alert Rule · --alert-id
@@ -270,6 +305,7 @@ aventure auth me company delete · Remove the Selected Account Company · -
 aventure auth me company get · Read the Selected Account Company · -
 aventure auth me company save · Save an Account Company · --entity-id --website
 aventure auth me onboarding advance · Advance Account Onboarding · --action
+aventure auth me onboarding enroll · Enroll an Account in Onboarding · -
 aventure auth me onboarding get · Read Account Onboarding Progress · -
 aventure auth me permissions authorize · Authorize API Operations · -
 aventure auth me permissions get · Current User Permissions · -
@@ -302,20 +338,34 @@ aventure research runs presets list · List Research Presets · -
 aventure research runs turns create · Continue a Research Session · --run-id
 aventure search link jobs get · Get a Link Search Job · --job-id
 aventure search shared slug get · Read a Shared Search by Slug · --record-slug
+aventure teams invitations by-team-id list · List Team Invitations · --team-id
 aventure teams links emails list · List Share Link Emails · --team-id --link-id
 aventure teams links emails preview · Preview a Share Link Email · --team-id --link-id --email-type
 aventure teams links views list · List Share Link Views · --team-id --link-id
+aventure teams members me leave · Leave a Team · --team-id
 aventure vaults documents original get · Download a Private Workspace Document Original · --vault-id --document-id
 aventure vaults documents versions list · List Private Workspace Document Versions · --vault-id --document-id
+aventure vaults rooms folders create · Create a Data Room Folder · --vault-id --room-id
+aventure vaults rooms folders delete · Delete a Data Room Folder · --vault-id --room-id --folder-id
+aventure vaults rooms folders list · List Data Room Folders · --vault-id --room-id
+aventure vaults rooms folders reorder · Reorder Data Room Folders · --vault-id --room-id --folder-id
+aventure vaults rooms folders update · Update a Data Room Folder · --vault-id --room-id --folder-id
 aventure vaults rooms grants create · Grant Access to a Data Room · --vault-id --room-id
 aventure vaults rooms grants list · List Data Room Access Grants · --vault-id --room-id
 aventure vaults rooms grants revoke · Revoke a Data Room Grant · --vault-id --room-id --grant-id
 aventure vaults rooms items add · Add a Document to a Data Room · --vault-id --room-id
 aventure vaults rooms items list · List Data Room Items · --vault-id --room-id
+aventure vaults rooms items remove · Remove a Document From a Data Room · --vault-id --room-id --item-id
+aventure vaults rooms items reorder · Reorder Data Room Items · --vault-id --room-id
+aventure vaults rooms items update · Update a Data Room Item · --vault-id --room-id --item-id
 aventure vaults rooms permissions list · List Data Room Visitor-Group Permissions · --vault-id --room-id
 aventure vaults rooms permissions update · Update Data Room Visitor-Group Permission Matrix · --vault-id --room-id
 aventure web searches jobs get · Get an Async Web Search Job · --job-id
 aventure research runs draft sections put · Edit a Research Draft Section · --run-id --section-key --expected-version --key --origin --title
 aventure research runs draft sources get · Get a Research Draft's Sources · --run-id
 aventure vaults documents versions processing get · Read Private Workspace Document Version Processing Status · --vault-id --document-id --version-id
+aventure vaults rooms folders visibility update · Hide or Unhide Data Room Folders · --vault-id --room-id --folder-id --hidden
+aventure vaults rooms items batch add · Batch Add Documents or Library Folders to a Data Room · --vault-id --room-id
+aventure vaults rooms items visibility update · Hide or Unhide Data Room Items · --vault-id --room-id --hidden --item-id
+aventure vaults rooms permissions effective get · Resolve Effective Data Room Permission · --vault-id --room-id --visitor-group-id --target-type
 aventure research runs draft sections writes get · Get a Research Draft Section Write · --run-id --section-key --write-id
