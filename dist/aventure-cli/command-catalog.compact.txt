@@ -329,6 +329,7 @@ aventure entities research-snippets types list · List the Accepted Research Sni
 aventure entities search jobs get · Get an Async Semantic Entity Search · --job-id
 aventure entities similar summary list · Get Similar Company Summaries by ID · --entity-id
 aventure entities texts types list · List the Accepted Company Text Types · -
+aventure entities valuations mosaic get · Get a Company’s Funding-Round Valuations · --entity-id
 aventure news subscriptions test-events send · Send a Test News Event · --subscription-id
 aventure people contact-enrichments batch-eligibility get · Check Contact-Enrichment Eligibility for a Batch of People · --person-id
 aventure people enrichments status get · Get One Person Enrichment Status · --person-id

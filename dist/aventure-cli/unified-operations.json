@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-22T17:17:02.780Z",
-  "totalOperations": 341,
+  "generatedAt": "2026-12-22T20:09:50.769Z",
+  "totalOperations": 342,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -2683,6 +2683,26 @@
         "entities",
         "valuations",
         "list"
+      ],
+      "mcpTool": "aventure_read",
+      "bodySchemaName": null,
+      "bodySchemaImport": null,
+      "auth": "bearer",
+      "scope": "read",
+      "destructive": false
+    },
+    {
+      "operationId": "getEntityValuationMosaic",
+      "method": "GET",
+      "path": "/v1/entities/{entityId}/valuations/mosaic",
+      "resource": "entities",
+      "intent": "read",
+      "cliCommand": "entities valuations mosaic get",
+      "cliPath": [
+        "entities",
+        "valuations",
+        "mosaic",
+        "get"
       ],
       "mcpTool": "aventure_read",
       "bodySchemaName": null,
