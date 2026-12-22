@@ -226,7 +226,7 @@ aventure research runs list · List Your Research Runs · -
 aventure search natural entities · Find Companies, Startups, and Investors in Natural Language · --query
 aventure search natural people · Find People With Natural Language · --query
 aventure search shared create · Share a Search Answer · -
-aventure search shared get · Read a Shared Search Answer · --record-id
+aventure search shared get · Read a Shared Search Answer · --shared-search-id
 aventure search shared list · List Shared Search Answers · -
 aventure search suggestions list · List Suggested Search Queries · -
 aventure tables entries delete · Delete a Data Table Entry · --table-id --entry-id
