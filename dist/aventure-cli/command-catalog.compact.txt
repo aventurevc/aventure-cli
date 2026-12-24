@@ -260,7 +260,7 @@ aventure teams members list · List Team Members · --team-id
 aventure teams members remove · Remove a Team Member · --team-id --user-id
 aventure teams members update · Update a Team Member · --team-id --user-id
 aventure teams relationships bulk-import · Bulk Import Team Relationships · --team-id --default-target-type --dry-run --update-existing
-aventure teams relationships create · Add a Team Relationship · --team-id --name --status --target-type
+aventure teams relationships create · Add a Team Relationship · --team-id --name --target-type
 aventure teams relationships list · List Team Relationships · --team-id
 aventure teams requests create · Create a Team Request · --team-id --title
 aventure teams requests list · List Team Requests · --team-id
