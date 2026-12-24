@@ -321,6 +321,7 @@ aventure directory shared slug get · Read a Shared Directory View by Slug · --
 aventure entities classifications catalog get · Get the Company Classification Taxonomy · -
 aventure entities classifications suggestions list · Suggest Classifications for a Company · --entity-id
 aventure entities classifications tags list · List Classification Tags · -
+aventure entities enrichments notification request · Notify Me When Company, Product, or Service Research Finishes · --entity-id
 aventure entities enrichments status get · Get One Company, Product, or Service Enrichment Status · --entity-id
 aventure entities investors people list · List Person Investors · --entity-id
 aventure entities relationships types list · List Entity Relationship Types · -
@@ -332,6 +333,7 @@ aventure entities texts types list · List the Accepted Company Text Types · -
 aventure entities valuations mosaic get · Get a Company’s Funding-Round Valuations · --entity-id
 aventure news subscriptions test-events send · Send a Test News Event · --subscription-id
 aventure people contact-enrichments batch-eligibility get · Check Contact-Enrichment Eligibility for a Batch of People · --person-id
+aventure people enrichments notification request · Notify Me When Person Research Finishes · --person-id
 aventure people enrichments status get · Get One Person Enrichment Status · --person-id
 aventure research runs draft get · Get a Research Run Draft · --run-id
 aventure research runs events list · Read a Research Run's Events · --run-id
