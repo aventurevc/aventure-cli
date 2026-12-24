@@ -1,1 +1,0 @@
-export{t as PersonDetailSchema}from"./detail-BZF86hed.js";

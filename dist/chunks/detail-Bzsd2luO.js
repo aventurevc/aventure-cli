@@ -1,1 +1,0 @@
-export{t as EntityDetailSchema}from"./detail-p2xdD2al.js";
