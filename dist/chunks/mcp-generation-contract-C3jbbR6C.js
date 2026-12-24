@@ -1,1 +1,0 @@
-export{r as MCP_GENERATION_CONTRACT}from"./mcp-generation-contract-BRPs_-Dm.js";
