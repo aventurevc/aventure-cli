@@ -6,7 +6,7 @@ command, `aventure`. It works on a free account: [sign up](https://aventure.vc/s
 
 ## Install and Sign In
 
-Requires Node.js 24.18.0 or later.
+Requires Node.js 24.22.1 or a newer 24.x release.
 
 1. Install the package:
 
@@ -21,8 +21,9 @@ Requires Node.js 24.18.0 or later.
    ```
 
    `aventure auth login` opens your browser to sign in and waits while you
-   approve. Over SSH or in a container, it prints a sign-in URL and a one-time
-   code to approve on any device; `--no-browser` forces that mode.
+   approve. Over SSH, in a container, or on a machine without a browser, run
+   `aventure auth login --key --no-browser` in an interactive terminal instead,
+   then open the link it prints on any device and approve.
 
 3. Confirm it works:
 
@@ -41,10 +42,13 @@ terminal commands:
 
 ```text
 Set up the aVenture CLI for me. Install it with
-`npm install --global @aventurevc/aventure-cli` (it needs Node.js 24.18.0 or
-later), then run `aventure auth login` so I can approve the sign-in in my browser (if no
-browser opens, show me the sign-in link and code it prints). When I'm signed in, run `aventure entities lookup-exact get --url https://stripe.com` to confirm it
-works. Use `aventure --help` to find other commands.
+`npm install --global @aventurevc/aventure-cli` (it needs Node.js 24.22.1 or a
+newer 24.x release). Over SSH, in a container, or on a machine without a
+browser, run `aventure auth login --key --no-browser` in an interactive terminal
+and show me the link and code it prints, or ask me to run it if you can't.
+Otherwise, run `aventure auth login` so I can approve the sign-in in my browser.
+When I'm signed in, run `aventure entities lookup-exact get --url https://stripe.com`
+to confirm it works. Use `aventure --help` to find other commands.
 Docs: https://docs.aventure.vc/cli
 ```
 
@@ -136,7 +140,7 @@ You can also manage your plan in
   for a task.
 - `--text` (terminal default), `--data` (JSON, default when piped), and `--json`
   (full envelope) choose the output. Exit code `0` means success, `1` failure.
-- `aventure auth doctor` checks your setup and names the fix for each problem.
+- `aventure auth status` checks your setup and names the fix for each problem.
 
 ## Documentation
 
