@@ -1,0 +1,1 @@
+async function e(e,t){let{emit:n}=await import(`./output-CDtuBkc8.js`);n(e,t)}export{e as t};
