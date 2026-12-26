@@ -1,1 +1,0 @@
-async function e(e,t){let{emit:n}=await import(`./output-BG-V7pSA.js`);n(e,t)}export{e as t};
