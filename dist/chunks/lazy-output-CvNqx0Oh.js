@@ -1,0 +1,1 @@
+async function e(e,t){let{emit:n}=await import(`./output-Da-I8Qp6.js`);n(e,t)}export{e as t};
