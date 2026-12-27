@@ -218,6 +218,7 @@ aventure requests recipients list · List Recipients in a Team Request · --requ
 aventure requests slots add · Add a Request Slot · --request-id
 aventure requests slots delete · Delete a Request Slot · --request-id --slot-id
 aventure requests slots update · Update a Request Slot · --request-id --slot-id
+aventure requests submissions decide · Decide on an Open-Link Submission · --request-id --submission-id --decision
 aventure requests submissions list · List Open-Link Submissions · --request-id
 aventure requests submissions review · Review an Open-Link Submission · --request-id --submission-id
 aventure research runs create · Research a Company or Person by URL · -
@@ -317,7 +318,7 @@ aventure billing subscription complimentary-continuation delete · Undo Keeping 
 aventure billing subscription complimentary-continuation update · Keep the Complimentary Plan on Paid Billing · --complimentary-continuation-offer-revision --plan
 aventure billing subscription next-charge get · Preview the Next Subscription Charge · -
 aventure billing subscription payment-profile get · Read Your Card on File and Introductory Offer · -
-aventure directory shared slug get · Read a Shared Directory View by Slug · --record-slug
+aventure directory shared slug get · Read a Shared Directory View by Slug · --shared-directory-slug
 aventure entities classifications catalog get · Get the Company Classification Taxonomy · -
 aventure entities classifications suggestions list · Suggest Classifications for a Company · --entity-id
 aventure entities classifications tags list · List Classification Tags · -
@@ -340,7 +341,7 @@ aventure research runs events list · Read a Research Run's Events · --run-id
 aventure research runs presets list · List Research Presets · -
 aventure research runs turns create · Continue a Research Session · --run-id
 aventure search link jobs get · Get a Link Search Job · --job-id
-aventure search shared slug get · Read a Shared Search by Slug · --record-slug
+aventure search shared slug get · Read a Shared Search by Slug · --shared-search-slug
 aventure teams invitations by-team-id list · List Team Invitations · --team-id
 aventure teams links emails list · List Share Link Emails · --team-id --link-id
 aventure teams links emails preview · Preview a Share Link Email · --team-id --link-id --email-type
@@ -367,8 +368,10 @@ aventure web searches jobs get · Get an Async Web Search Job · --job-id
 aventure research runs draft sections put · Edit a Research Draft Section · --run-id --section-key --expected-version --key --origin --title
 aventure research runs draft sources get · Get a Research Draft's Sources · --run-id
 aventure vaults documents versions processing get · Read Private Workspace Document Version Processing Status · --vault-id --document-id --version-id
+aventure vaults rooms folders visibility set · Set Data Room Folder Visibility · --vault-id --room-id --folder-id --hidden
 aventure vaults rooms folders visibility update · Hide or Unhide Data Room Folders · --vault-id --room-id --folder-id --hidden
 aventure vaults rooms items batch add · Batch Add Documents or Library Folders to a Data Room · --vault-id --room-id
+aventure vaults rooms items visibility set · Set Data Room Item Visibility · --vault-id --room-id --item-id --hidden
 aventure vaults rooms items visibility update · Hide or Unhide Data Room Items · --vault-id --room-id --hidden --item-id
 aventure vaults rooms permissions effective get · Resolve Effective Data Room Permission · --vault-id --room-id --visitor-group-id --target-type
 aventure research runs draft sections writes get · Get a Research Draft Section Write · --run-id --section-key --write-id

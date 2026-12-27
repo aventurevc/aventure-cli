@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "MCP_GENERATION_CONTRACT",
-  "generatedAt": "2026-12-27T13:34:12.278Z",
-  "totalOperations": 344,
+  "generatedAt": "2026-12-27T15:41:16.483Z",
+  "totalOperations": 347,
   "note": "1:1 projection of MCP_GENERATION_CONTRACT written by the CLI build ([MCP1b.1-EXC1]).",
   "operations": [
     {
@@ -1741,7 +1741,7 @@
     {
       "operationId": "getSharedDirectoryBySlug",
       "method": "GET",
-      "path": "/v1/directory/shared/slug/{slug}",
+      "path": "/v1/directory/shared/slug/{sharedDirectorySlug}",
       "resource": "directory",
       "intent": "read",
       "cliCommand": "directory shared slug get",
@@ -4422,6 +4422,25 @@
       "destructive": false
     },
     {
+      "operationId": "decideTeamRequestSubmission",
+      "method": "POST",
+      "path": "/v1/requests/{requestId}/submissions/{submissionId}",
+      "resource": "requests",
+      "intent": "write",
+      "cliCommand": "requests submissions decide",
+      "cliPath": [
+        "requests",
+        "submissions",
+        "decide"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultFileRequestSubmissionReviewMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/file-request-submission-review-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "listResearchRuns",
       "method": "GET",
       "path": "/v1/research/runs",
@@ -4735,7 +4754,7 @@
     {
       "operationId": "getSharedSearchBySlug",
       "method": "GET",
-      "path": "/v1/search/shared/slug/{slug}",
+      "path": "/v1/search/shared/slug/{sharedSearchSlug}",
       "resource": "search",
       "intent": "read",
       "cliCommand": "search shared slug get",
@@ -6254,6 +6273,27 @@
       "destructive": false
     },
     {
+      "operationId": "setRoomFolderVisibility",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/folders/visibility",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms folders visibility set",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "folders",
+        "visibility",
+        "set"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomFolderVisibilityMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-folder-visibility-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
       "operationId": "freezeVaultDataRoom",
       "method": "POST",
       "path": "/v1/vaults/{vaultId}/rooms/{roomId}/freeze",
@@ -6466,6 +6506,27 @@
         "items",
         "visibility",
         "update"
+      ],
+      "mcpTool": "aventure_write",
+      "bodySchemaName": "VaultRoomItemVisibilityMutationSchema",
+      "bodySchemaImport": "@aventurevc/api-schemas/vault/room-item-visibility-mutation",
+      "auth": "bearer",
+      "scope": "write",
+      "destructive": false
+    },
+    {
+      "operationId": "setRoomItemVisibility",
+      "method": "POST",
+      "path": "/v1/vaults/{vaultId}/rooms/{roomId}/items/visibility",
+      "resource": "vaults",
+      "intent": "write",
+      "cliCommand": "vaults rooms items visibility set",
+      "cliPath": [
+        "vaults",
+        "rooms",
+        "items",
+        "visibility",
+        "set"
       ],
       "mcpTool": "aventure_write",
       "bodySchemaName": "VaultRoomItemVisibilityMutationSchema",
