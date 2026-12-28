@@ -1,6 +1,6 @@
 {
   "name": "@aventurevc/aventure-cli",
-  "version": "0.8.710",
+  "version": "0.8.711",
   "private": false,
   "description": "Command-line access to aVenture research data on companies, people, funding, and news.",
   "homepage": "https://docs.aventure.vc/cli",
@@ -33,9 +33,9 @@
   },
   "aventurePublicApi": {
     "repository": "aventurevc/aventure-docs",
-    "commit": "ef52ec21c324285336628e8a3df9da3cdf591a81",
+    "commit": "780f34e7ae11723f6b94232424763925cec1d2ea",
     "openapiPath": "openapi/openapi.json",
-    "openapiSha256": "80bee6f47b665db9ebf63212f1465e8bc7329059d3e72420dc2eee50267069f9"
+    "openapiSha256": "f24fa4cd30c300900ad1ce5eb25c612bfff2528d07c79500ad3ffac4ffc0c6ad"
   },
   "scripts": {}
 }
