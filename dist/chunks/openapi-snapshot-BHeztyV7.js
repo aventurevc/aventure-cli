@@ -1,0 +1,1 @@
+export{n as openApiSnapshot}from"./openapi-snapshot-B53uGGlO.js";
