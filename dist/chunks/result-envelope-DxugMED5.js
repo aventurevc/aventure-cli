@@ -1,1 +1,0 @@
-export{a as failure,d as success}from"./result-envelope-Cy2C0Xlx.js";
