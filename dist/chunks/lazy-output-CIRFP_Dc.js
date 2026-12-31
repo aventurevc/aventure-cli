@@ -1,1 +1,0 @@
-async function e(e,t){let{emit:n}=await import(`./output-BInzO6rz.js`);n(e,t)}export{e as t};
