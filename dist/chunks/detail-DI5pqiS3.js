@@ -1,1 +1,0 @@
-export{t as EntityDetailSchema}from"./detail-CAip41I3.js";
