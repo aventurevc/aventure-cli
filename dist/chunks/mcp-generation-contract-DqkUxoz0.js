@@ -1,0 +1,1 @@
+export{r as MCP_GENERATION_CONTRACT}from"./mcp-generation-contract-DtZBwWA5.js";
