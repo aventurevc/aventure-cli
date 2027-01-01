@@ -51,7 +51,7 @@ function resolveConfigHome(env) {
 
 /** @returns {InstallerPackageJson} */
 function readPackageJson() {
-  return JSON.parse(readFileSync(PACKAGE_JSON, "utf8"));
+  return /** @type {InstallerPackageJson} */ (JSON.parse(readFileSync(PACKAGE_JSON, "utf8")));
 }
 
 /** @param {InstallerPackageJson} packageJson */
